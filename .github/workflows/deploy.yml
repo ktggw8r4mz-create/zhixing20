@@ -24,7 +24,6 @@ jobs:
         run: |
           curl -fsSL --retry 3 --retry-delay 2 "https://aka.doubaocdn.com/s/JD1rACrFFO" -o index.html
           ls -l index.html
-          head -c 120 index.html; echo
 
       - name: Commit snapshot if changed
         run: |
@@ -38,9 +37,10 @@ jobs:
             echo "no change"
           fi
 
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v4
         with:
           enablement: true
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - uses: actions/upload-pages-artifact@v3
         with:
