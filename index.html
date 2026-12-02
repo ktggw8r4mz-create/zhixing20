@@ -1,0 +1,2103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>知行二十年 · 个人决策操作系统</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2440'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%23c8963e' stroke-width='4'/%3E%3Cpath d='M32 12v14M32 38v14M12 32h14M38 32h14' stroke='%23e8d5a8' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23c8963e'/%3E%3C/svg%3E">
+<style>
+/* ===== 基础 ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0f2440; --navy2:#16325c; --navy3:#1e4076;
+  --amber:#c8963e; --amber-l:#e8d5a8; --amber-d:#a67824;
+  --paper:#f4f6fb; --card:#ffffff; --line:#e3e9f2;
+  --ink:#22304a; --muted:#6b7a94; --faint:#9aa8c0;
+  --g:#1f8f6b; --g-bg:#e7f6ef; --b:#2f6fed; --b-bg:#eaf1fe;
+  --o:#c07a12; --o-bg:#fdf3e2; --r:#c53030; --r-bg:#fdecec;
+  --p:#7a3fa8; --p-bg:#f3ebfa;
+  --shadow:0 1px 3px rgba(15,36,64,.06),0 6px 20px rgba(15,36,64,.05);
+}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:15px}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:16px}
+a{color:var(--b);text-decoration:none}
+
+/* ===== 顶部导航 ===== */
+.topbar{position:sticky;top:0;z-index:50;background:linear-gradient(120deg,#0f2440 0%,#16325c 60%,#1e4076 100%);color:#fff;box-shadow:0 2px 12px rgba(15,36,64,.25)}
+.topbar-in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-logo{flex:0 0 auto}
+.brand-name{font-size:17px;font-weight:700;letter-spacing:1px;white-space:nowrap}
+.brand-sub{font-size:11px;color:#9fb4d4;letter-spacing:2px;margin-top:-2px;white-space:nowrap}
+.nav{display:flex;gap:4px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.nav-item{display:flex;align-items:center;gap:6px;padding:7px 12px;border-radius:9px;color:#c7d6ec;font-size:13.5px;background:transparent;border:1px solid transparent;transition:.15s}
+.nav-item svg{width:16px;height:16px;flex:0 0 auto}
+.nav-item:hover{color:#fff;background:rgba(255,255,255,.08)}
+.nav-item.on{color:#fff;background:rgba(200,150,62,.22);border-color:rgba(200,150,62,.45)}
+.nav-item.on svg{color:var(--amber-l)}
+/* 移动端：导航单行横向滚动，避免被13个按钮撑成半屏 */
+@media(max-width:639px){
+  .topbar-in{padding:10px 14px;gap:8px}
+  .brand-sub{letter-spacing:1px}
+  .nav{flex:0 0 100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;gap:2px;padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav-item{padding:6px 9px;font-size:12.5px;white-space:nowrap;flex:0 0 auto}
+  .nav-item svg{width:14px;height:14px}
+}
+
+/* ===== 布局 ===== */
+.wrap{max-width:1180px;margin:0 auto;padding:22px 20px 70px}
+.view{display:none}
+.view.on{display:block;animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec{margin:30px 0 12px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec h2{font-size:19px;color:var(--navy);letter-spacing:.5px}
+.sec .sub{font-size:12.5px;color:var(--faint)}
+.sec-line{flex:1;height:1px;background:var(--line);min-width:60px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:1fr}
+.g3{grid-template-columns:1fr}
+.g4{grid-template-columns:1fr}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.card h3{font-size:15.5px;color:var(--navy);margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.card h3 svg{width:17px;height:17px;color:var(--amber);flex:0 0 auto}
+.card .desc{font-size:13px;color:var(--muted);margin-bottom:10px}
+.card .big{font-size:26px;font-weight:700;color:var(--navy);line-height:1.3}
+.card .lbl{font-size:12px;color:var(--faint);letter-spacing:1px}
+.num-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.tag{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:500;white-space:nowrap}
+.tag-g{background:var(--g-bg);color:var(--g)} .tag-b{background:var(--b-bg);color:var(--b)}
+.tag-o{background:var(--o-bg);color:var(--o)} .tag-r{background:var(--r-bg);color:var(--r)}
+.tag-p{background:var(--p-bg);color:var(--p)} .tag-n{background:#eef1f7;color:var(--muted)}
+.chip{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:3px 10px;font-size:12.5px;color:var(--muted)}
+.chip svg{width:13px;height:13px;color:var(--amber)}
+
+/* ===== 表格 ===== */
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed}
+.tbl th{background:#eef2fa;color:var(--navy);font-weight:600;text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:12.5px;letter-spacing:.3px}
+.tbl td{padding:9px 10px;border-bottom:1px solid #eef1f6;vertical-align:top;word-break:break-word}
+.tbl tr:last-child td{border-bottom:none}
+.tbl tr:hover td{background:#fafbfe}
+
+/* ===== 折叠 ===== */
+details.acc{border:1px solid var(--line);border-radius:11px;background:#fff;margin:9px 0;overflow:hidden}
+details.acc summary{cursor:pointer;padding:13px 16px;font-weight:600;font-size:14.5px;color:var(--navy);list-style:none;display:flex;align-items:center;gap:10px;background:#fbfcfe}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--amber);border-bottom:2px solid var(--amber);transform:rotate(-45deg);transition:.2s;flex:0 0 auto}
+details.acc[open] summary::before{transform:rotate(45deg)}
+details.acc .acc-body{padding:4px 16px 15px;border-top:1px dashed var(--line)}
+
+/* ===== 时间轴 ===== */
+.tl{display:block;margin:14px 0}
+.tl .t-item{display:grid;grid-template-columns:64px 18px 1fr;gap:0 12px;align-items:start}
+.tl .t-time{font-size:12.5px;color:var(--faint);text-align:right;padding-top:2px;font-variant-numeric:tabular-nums}
+.tl .t-dot{justify-self:center;position:relative;width:14px;height:14px;border-radius:50%;background:var(--amber);border:3px solid #f7e8cd;margin-top:5px;z-index:1}
+.tl .t-item{position:relative}
+.tl .t-item::before{content:"";position:absolute;left:84px;top:22px;bottom:-2px;width:2px;background:var(--line);z-index:0}
+.tl .t-item:last-child::before{display:none}
+.tl .t-dot::after{display:none}
+.tl .t-item:last-child .t-dot::after{display:none}
+.tl .t-body{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:14px}
+.tl .t-body b{color:var(--navy);font-size:14px}
+.tl .t-body p{font-size:12.5px;color:var(--muted);margin-top:3px}
+.tl .t-body .mk{font-size:12px;color:var(--g);font-weight:600}
+
+/* ===== 按钮 ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:10px;padding:9px 18px;font-size:14px;font-weight:600;transition:.15s;background:var(--b);color:#fff}
+.btn svg{width:15px;height:15px}
+.btn:hover{background:#2758c9}
+.btn-amber{background:var(--amber);color:#1c2b44}
+.btn-amber:hover{background:var(--amber-d)}
+.btn-ghost{background:#fff;color:var(--muted);border:1px solid var(--line)}
+.btn-ghost:hover{border-color:var(--amber);color:var(--navy)}
+.btn-sm{padding:6px 12px;font-size:12.5px;border-radius:8px}
+.btn-r{background:var(--r-bg);color:var(--r)}
+.btn-r:hover{background:#fadcdc}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+/* ===== 表单 ===== */
+.field{margin:10px 0}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--navy);margin-bottom:5px}
+.field .hint{font-size:12px;color:var(--faint);margin-top:4px}
+.input,.area,.select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 12px;background:#fff;color:var(--ink);outline:none;transition:.15s}
+.input:focus,.area:focus,.select:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(200,150,62,.12)}
+.area{resize:vertical;min-height:84px;line-height:1.6}
+.row2{display:grid;grid-template-columns:1fr;gap:0 14px}
+
+/* ===== 驾驶舱 ===== */
+.hero{background:linear-gradient(130deg,#0f2440 0%,#16325c 55%,#1e4076 100%);border-radius:18px;padding:26px 24px;color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-70px;top:-70px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(200,150,62,.28),transparent 65%)}
+.hero::after{content:"";position:absolute;right:80px;bottom:-90px;width:180px;height:180px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.hero h1{font-size:24px;letter-spacing:1px;position:relative;z-index:1}
+.hero .hsub{color:#a9bdda;font-size:13px;margin-top:4px;position:relative;z-index:1}
+.hero .hline{height:1px;background:rgba(255,255,255,.14);margin:16px 0;position:relative;z-index:1}
+.hero .hstats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;position:relative;z-index:1}
+.hero .hstat .v{font-size:21px;font-weight:700;color:var(--amber-l)}
+.hero .hstat .k{font-size:11.5px;color:#8fa6c6;letter-spacing:1px;margin-top:1px}
+.stage-band{display:grid;grid-template-columns:1fr;gap:0;margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.stage{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-top:1px dashed var(--line)}
+.stage:first-child{border-top:none}
+.stage .s-icon{flex:0 0 38px;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center}
+.stage .s-icon svg{width:19px;height:19px}
+.stage.done .s-icon{background:var(--g-bg);color:var(--g)}
+.stage.now .s-icon{background:var(--o-bg);color:var(--o)}
+.stage .s-body b{font-size:14.5px;color:var(--navy)}
+.stage .s-body p{font-size:12.5px;color:var(--muted);margin-top:2px}
+.stage .s-status{margin-left:auto;flex:0 0 auto}
+.car-band{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.car-cell{background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:11px 12px;display:flex;gap:10px;align-items:flex-start}
+.car-cell .c-ic{flex:0 0 34px;width:34px;height:34px;border-radius:9px;background:var(--amber);display:flex;align-items:center;justify-content:center}
+.car-cell .c-ic svg{width:17px;height:17px;color:#1c2b44}
+.car-cell .c-body b{font-size:13.5px;color:var(--navy);display:block}
+.car-cell .c-body span{font-size:12px;color:var(--muted)}
+.focus-box{background:linear-gradient(120deg,#fdf6ea,#faf1dc);border:1px solid #ecdcb4;border-radius:14px;padding:18px 20px;display:flex;gap:14px;align-items:flex-start}
+.focus-box svg{flex:0 0 26px;width:26px;height:26px;color:var(--amber);margin-top:2px}
+.focus-box b{color:#7a5a1c;font-size:14.5px;display:block;margin-bottom:4px}
+.focus-box p{font-size:13.5px;color:#6d5a2e}
+
+/* ===== 能力圈 ===== */
+.coc-core{background:linear-gradient(135deg,#16325c,#1e4076);border-radius:16px;padding:20px;color:#fff}
+.coc-core h3{color:#fff;font-size:16px;display:flex;align-items:center;gap:8px}
+.coc-core .rule{margin-top:10px;background:rgba(255,255,255,.09);border-radius:10px;padding:11px 14px;font-size:12.5px;color:#dbe6f4}
+.coc-tbl .coc-title{font-size:13.5px;font-weight:700;color:var(--navy);margin:18px 0 6px;display:flex;align-items:center;gap:8px}
+.coc-tbl .coc-title svg{width:15px;height:15px}
+.quad{display:grid;grid-template-columns:1fr;gap:12px}
+.quad-cell{border-radius:12px;padding:15px 16px;border:1px solid}
+.quad-cell h4{font-size:14px;margin-bottom:6px;display:flex;align-items:center;gap:7px}
+.quad-cell h4 svg{width:15px;height:15px}
+.quad-cell p{font-size:12.5px;color:var(--muted)}
+.quad-core{border-color:#8fb8d9;background:#f2f7fb}
+.quad-edge{border-color:#dcc38a;background:#fdf7ea}
+.quad-out{border-color:#d8a7a7;background:#fcf0f0}
+.quad-mirror{border-color:#c2a6d6;background:#f6f0fa}
+
+/* ===== 漏斗 ===== */
+.funnel{display:flex;flex-direction:column;gap:10px}
+.funnel .fn{display:flex;align-items:center;gap:12px;border-radius:11px;padding:12px 15px;font-weight:600;font-size:14px;color:#fff}
+.funnel .fn .n{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.22);display:flex;align-items:center;justify-content:center;font-size:13px}
+.funnel .fn .d{font-size:12px;font-weight:400;opacity:.9;margin-left:auto;text-align:right}
+.funnel .fn:nth-child(1){width:100%;background:linear-gradient(90deg,#1e4076,#2f6fed)}
+.funnel .fn:nth-child(2){width:88%;background:linear-gradient(90deg,#2f6fed,#3d7fd6)}
+.funnel .fn:nth-child(3){width:72%;background:linear-gradient(90deg,#3d7fd6,#4c8fd0)}
+.funnel .fn:nth-child(4){width:54%;background:linear-gradient(90deg,#4c8fd0,#c8963e)}
+
+/* ===== 原则卡 ===== */
+.principle{background:#fff;border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;box-shadow:var(--shadow)}
+.p-head{display:flex;align-items:center;gap:12px;padding:15px 18px 11px}
+.p-no{flex:0 0 42px;width:42px;height:42px;border-radius:12px;background:var(--navy);color:var(--amber-l);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.p-title{flex:1}
+.p-title b{font-size:15.5px;color:var(--navy);display:block}
+.p-title span{font-size:12px;color:var(--faint)}
+.p-body{padding:0 18px 15px}
+.p-body .orig{background:#fdf8ec;border-left:3px solid var(--amber);border-radius:0 8px 8px 0;padding:9px 12px;font-size:12.5px;color:#7a5a1c;margin:6px 0 10px}
+.p-body .map{display:grid;grid-template-columns:1fr;gap:7px;margin:8px 0}
+.p-map{display:flex;gap:9px;align-items:flex-start;font-size:12.5px}
+.p-map .k{flex:0 0 44px;font-weight:700;font-size:11.5px;letter-spacing:.5px;padding:3px 0}
+.p-map .k.g{color:var(--g)} .p-map .k.o{color:var(--o)} .p-map .k.p{color:var(--p)}
+.p-map span{color:#3d4c68}
+.p-rules{background:#f4f8fd;border-radius:9px;padding:10px 13px;margin-top:8px}
+.p-rules b{font-size:12px;color:var(--navy);display:block;margin-bottom:5px}
+.p-rules ul{padding-left:16px;font-size:12.5px;color:#3d4c68}
+.p-rules li{margin-bottom:3px}
+
+/* ===== 每日思考 ===== */
+.j-form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow)}
+.step-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 4px}
+.step-tab{flex:1;min-width:120px;background:#f4f7fb;border:1px solid var(--line);border-radius:10px;padding:9px 12px;text-align:left}
+.step-tab .sn{font-size:11px;color:var(--faint);letter-spacing:1px}
+.step-tab b{font-size:13px;color:var(--navy);display:block}
+.step-tab .sd{font-size:11.5px;color:var(--muted);margin-top:2px}
+.step-tab.on{border-color:var(--amber);background:#fdf7ea}
+.j-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.j-item .j-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.j-item .j-date{font-size:12px;color:var(--faint);font-variant-numeric:tabular-nums}
+.j-item h4{font-size:14.5px;color:var(--navy);flex:1}
+.j-item .j-orig{font-size:13.5px;color:#3d4c68;background:#fbfcfe;border-left:3px solid #c9d6ea;border-radius:0 8px 8px 0;padding:8px 12px;margin:6px 0}
+.j-item .j-steps{display:grid;grid-template-columns:1fr;gap:6px;margin:8px 0}
+.j-step{font-size:12.5px}
+.j-step b{color:var(--navy)}
+.j-step span{color:var(--muted)}
+.j-foot{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.empty{padding:40px 20px;text-align:center;color:var(--faint);font-size:14px;border:2px dashed var(--line);border-radius:14px;background:#fbfcfe}
+
+/* ===== 观察池 ===== */
+.watch-form{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px}
+.watch-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.watch-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow);position:relative}
+.watch-item .w-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.watch-item h4{font-size:15px;color:var(--navy)}
+.watch-item .w-meta{display:grid;grid-template-columns:1fr;gap:5px;font-size:12.5px}
+.watch-item .w-meta b{color:var(--navy)}
+.watch-item .w-meta span{color:var(--muted)}
+.w-del{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--faint);display:flex;align-items:center;justify-content:center}
+.w-del:hover{color:var(--r);border-color:var(--r)}
+.w-del svg{width:14px;height:14px}
+
+/* ===== 行动规划 ===== */
+.milestone{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px 17px;box-shadow:var(--shadow)}
+.milestone .m-year{flex:0 0 92px;font-size:15px;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.milestone .m-dot{flex:0 0 12px;width:12px;height:12px;border-radius:50%;background:var(--amber);margin-top:7px}
+.milestone .m-body b{font-size:14.5px;color:var(--navy);display:block}
+.milestone .m-body p{font-size:12.5px;color:var(--muted);margin-top:3px}
+.milestone .m-body .mk{font-size:12px;color:var(--g);font-weight:600}
+.timeline-h{position:relative;margin:30px 0 12px}
+.timeline-h .t-base{height:4px;background:linear-gradient(90deg,#c8963e,#2f6fed 60%,#1f8f6b);border-radius:4px;position:relative}
+.timeline-h .t-mark{position:absolute;top:-11px;transform:translateX(-50%);text-align:center;width:110px}
+.timeline-h .t-mark .dot{width:16px;height:16px;border-radius:50%;background:#fff;border:4px solid var(--amber);margin:0 auto}
+.timeline-h .t-mark .yr{font-size:12px;font-weight:700;color:var(--navy);margin-top:6px}
+.timeline-h .t-mark .ph{font-size:10.5px;color:var(--faint)}
+.road-grid{display:grid;grid-template-columns:1fr;gap:12px}
+.road-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.road-card .rk{font-size:11.5px;font-weight:700;letter-spacing:1px;color:var(--amber-d)}
+.road-card h4{font-size:15px;color:var(--navy);margin:4px 0 8px}
+.road-card ul{padding-left:17px;font-size:13px;color:#3d4c68}
+.road-card li{margin-bottom:5px}
+.road-card .okc{color:var(--g);font-weight:600}
+.road-card .pend{color:var(--o)}
+
+/* ===== toast ===== */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;padding:11px 20px;border-radius:10px;font-size:13.5px;box-shadow:0 8px 24px rgba(15,36,64,.35);opacity:0;transition:.25s;z-index:100;pointer-events:none;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== 数据工具 ===== */
+.data-tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+
+/* ===== 打印 ===== */
+@media print{.topbar,.data-tools,.btn{display:none!important}.view{display:block!important}.card,.principle,.j-item,.watch-item,.milestone,.road-card{box-shadow:none}}
+
+/* ===== 响应式 ===== */
+@media(min-width:640px){
+  .g2{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:repeat(3,1fr)}
+  .g4{grid-template-columns:repeat(4,1fr)}
+  .row2{grid-template-columns:1fr 1fr}
+  .hero .hstats{grid-template-columns:repeat(4,1fr)}
+  .stage-band{grid-template-columns:repeat(3,1fr)}
+  .stage{border-top:none;border-left:1px dashed var(--line)}
+  .stage:first-child{border-left:none}
+  .car-band{grid-template-columns:repeat(4,1fr)}
+  .quad{grid-template-columns:repeat(2,1fr)}
+  .p-body .map{grid-template-columns:repeat(3,1fr)}
+  .watch-grid{grid-template-columns:repeat(2,1fr)}
+  .road-grid{grid-template-columns:repeat(2,1fr)}
+  .j-item .j-steps{grid-template-columns:repeat(2,1fr)}
+  .tbl{font-size:13px}
+}
+@media(min-width:960px){
+  .watch-grid{grid-template-columns:repeat(3,1fr)}
+  .road-grid{grid-template-columns:repeat(4,1fr)}
+  .g4-hero{grid-template-columns:repeat(4,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部导航 ===== -->
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <svg class="brand-logo" width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="none" stroke="#c8963e" stroke-width="2.5"/><circle cx="32" cy="32" r="17" fill="none" stroke="#e8d5a8" stroke-width="3"/><path d="M32 15v13M32 36v13M15 32h13M36 32h13" stroke="#e8d5a8" stroke-width="3" stroke-linecap="round"/><circle cx="32" cy="32" r="5" fill="#c8963e"/></svg>
+      <div>
+        <div class="brand-name">知行二十年</div>
+        <div class="brand-sub">个人决策操作系统</div>
+      </div>
+    </div>
+    <nav class="nav" id="mainNav">
+      <button class="nav-item on" data-view="dashboard" title="驾驶舱">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5Z"/><path d="M12 22V12M3 7l9 5 9-5"/></svg>驾驶舱
+      </button>
+      <button class="nav-item" data-view="circle" title="能力圈">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>能力圈
+      </button>
+      <button class="nav-item" data-view="invest" title="投资体系">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>投资体系
+      </button>
+      <button class="nav-item" data-view="principles" title="原则库">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2Z"/><path d="M9 9h6M9 13h6"/></svg>原则库
+      </button>
+      <button class="nav-item" data-view="journal" title="每日思考">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>每日思考
+      </button>
+      <button class="nav-item" data-view="watchlist" title="观察池">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/><path d="M8.5 11h5M11 8.5v5"/></svg>观察池
+      </button>
+      <button class="nav-item" data-view="roadmap" title="行动规划">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>行动规划
+      </button>
+      <button class="nav-item" data-view="family" title="家与传承">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/><path d="M9 21v-6h6v6"/></svg>家与传承
+      </button>
+      <button class="nav-item" data-view="sim" title="人生推演舱">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12c2-7 4-7 6 0s4 7 6 0 4-7 6 0"/><path d="M3 18h18"/><path d="M3 6h18"/></svg>推演舱
+      </button>
+      <button class="nav-item" data-view="check" title="每周对照执行">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>周对照
+      </button>
+      <button class="nav-item" data-view="review" title="周复盘月复盘">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>复盘
+      </button>
+      <button class="nav-item" data-view="nov" title="11月复盘">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M8 14h4M8 18h6"/></svg>11月复盘
+      </button>
+      <button class="nav-item" data-view="network" title="人脉地图">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v3M12 10.5 5 15.5M12 10.5 19 15.5"/></svg>人脉地图
+      </button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===== 视图：驾驶舱 ===== -->
+<section class="view on" id="view-dashboard">
+  <div class="hero">
+    <h1>知行二十年 · 驾驶舱</h1>
+    <div class="hsub">投资、生意、人生共用同一套操作系统 —— 2026 → 2046 · <span class="tag tag-o" style="background:rgba(200,150,62,.2);color:#ffd9a0;border:1px solid rgba(200,150,62,.4)">V5 · 资本纪律 &amp; 11月复盘上线</span></div>
+    <div class="hline"></div>
+    <div class="hstats">
+      <div class="hstat"><div class="v" id="dashCapital">100万</div><div class="k">投资本金基准</div></div>
+      <div class="hstat"><div class="v">10年</div><div class="k">长期投资周期</div></div>
+      <div class="hstat"><div class="v" id="dashPrinciple">11</div><div class="k">已沉淀原则</div></div>
+      <div class="hstat"><div class="v" id="dashJournal">4</div><div class="k">每日思考</div></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>人生阶段</h2><div class="sub">前二十年建设完成 · 现在进入第二阶段</div><div class="sec-line"></div></div>
+  <div class="stage-band">
+    <div class="stage done">
+      <div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12v8h16v-8"/><path d="M2 8h20l-2-4H4L2 8Z"/></svg></div>
+      <div class="s-body"><b>第一阶段 · 建设</b><p>创业打拼、行业深耕，完成人生基础建设与资本原始积累。</p></div>
+      <span class="tag tag-g">已完成</span>
+    </div>
+    <div class="stage now">
+      <div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg></div>
+      <div class="s-body"><b>第二阶段 · 知行 2026-2046</b><p>稳固基础盘 + 跳出固有观念、挑战新可能，让系统复利运转。</p></div>
+      <span class="tag tag-o">进行中</span>
+    </div>
+    <div class="stage">
+      <div class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 13c0 5-8 8-8 8s-8-3-8-8V6l8-3 8 3v7Z"/><path d="M9 12l2 2 4-4"/></svg></div>
+      <div class="s-body"><b>第三阶段 · 传承</b><p>二十年行动规划的终点，也是下一段人生的起点。</p></div>
+      <span class="tag tag-n">待启</span>
+    </div>
+  </div>
+
+  <div class="sec"><h2>核心资产配置</h2><div class="sub">底仓求稳 · 卫星求锐 · 机动求活</div><div class="sec-line"></div></div>
+  <div class="grid g3">
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/></svg>底仓 · 压舱石</h3>
+      <div class="num-row"><span class="big" style="color:var(--g)">60-70%</span><span class="tag tag-g">不动的钱</span></div>
+      <p class="desc" style="margin-top:8px">宽基ETF + 红利ETF，拿到市场平均收益（β），稳固基础盘，阶梯式分批加仓，多账户独立止盈。</p>
+    </div>
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 3 14h7l-1 8 11-13h-7l1-7Z"/></svg>卫星仓 · 进攻</h3>
+      <div class="num-row"><span class="big" style="color:var(--o)">20-30%</span><span class="tag tag-o">敢冒险的钱</span></div>
+      <p class="desc" style="margin-top:8px">科技行业ETF + 五维筛选的个股，用20年产业雷达赚超额收益（α），单票≤5%，严格止损。</p>
+    </div>
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M8.5 9.5h7"/></svg>机动仓 · 期权</h3>
+      <div class="num-row"><span class="big" style="color:var(--b)">10%</span><span class="tag tag-b">留子弹</span></div>
+      <p class="desc" style="margin-top:8px">货币基金/短债/现金。现金是仓位、是期权——极端下跌有子弹，新机遇有本钱。</p>
+    </div>
+  </div>
+
+  <div class="sec"><h2>原则 = 一辆车（十八条）</h2><div class="sub">001通票·002敦厚·003边界·004轻资产·005试点·006红线·007聚焦 —— 车本身；008知而不care·009聪明≠赚钱·010边界反击·011持续子弹·012信息场·013破茧 —— 驾驶者心法；014钱在我手·015人脉ABC·016菩萨心肠金刚手段·017状态人性观·018风险定价 —— 资本纪律</div><div class="sec-line"></div></div>
+  <div class="car-band">
+    <div class="car-cell"><div class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8a6 6 0 1 0 0 12h2a2 2 0 0 0 0-4h-4a2 2 0 0 1 0-4h2a2 2 0 0 0 0-4H6a2 2 0 0 0 0 4"/></svg></div><div class="c-body"><b>通票 · 后视镜</b><span>沉没成本不参与决策</span></div></div>
+    <div class="car-cell"><div class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21a9 9 0 0 0 9-9 9 9 0 0 0-9-9 9 9 0 0 0-4 17"/><path d="M12 3c4 3 6 6 6 9s-2 6-6 9"/></svg></div><div class="c-body"><b>敦厚 · 发动机</b><span>正和博弈，留人三分利</span></div></div>
+    <div class="car-cell"><div class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M16 8V6a4 4 0 0 0-8 0v2"/><path d="M8 8h8v4H8z"/></svg></div><div class="c-body"><b>边界 · 安全带</b><span>窥私者不善，自负者失真</span></div></div>
+    <div class="car-cell"><div class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7v8a2 2 0 0 0 2 2h2v3l4-3h8a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2Z"/><path d="M12 8v4M10 10h4"/></svg></div><div class="c-body"><b>轻资产 · 油箱</b><span>能不掏钱就不掏钱</span></div></div>
+    <div class="car-cell"><div class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 3 3 12l6 9M15 3l6 9-6 9"/><path d="M9 3l6 9-6 9"/></svg></div><div class="c-body"><b>试点 · 转向</b><span>先小规模验证，跑通再复制</span></div></div>
+    <div class="car-cell"><div class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l-3 2"/></svg></div><div class="c-body"><b>红线 · 刹车</b><span>先划出碰了会死的线</span></div></div>
+    <div class="car-cell"><div class="c-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div><div class="c-body"><b>聚焦 · 方向盘</b><span>不要什么钱都赚，基本盘第一</span></div></div>
+    <div class="car-cell"><div class="c-ic" style="background:var(--navy)"><svg viewBox="0 0 24 24" fill="none" stroke="#c8963e" stroke-width="2" stroke-linecap="round"><path d="M12 21a9 9 0 1 0-9-9"/><path d="M12 12 5 8"/></svg></div><div class="c-body"><b>二十年 · 里程表</b><span>2026-2046 行动规划见路线图</span></div></div>
+  </div>
+  <div class="sec"><h2>驾驶者的四条心法</h2><div class="sub">车好开，还得人坐得稳 —— 008/009/010/011 是方向盘后面的你</div><div class="sec-line"></div></div>
+  <div class="grid g4">
+    <div class="card"><h3 style="color:var(--p)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>008 · 知而不care</h3><p class="desc">窥破阴暗后，最强的力量是"我知道，但我不care"。把防御转化为正面迎战、正面转化。</p><span class="tag tag-p">心法 · 情绪</span></div>
+    <div class="card"><h3 style="color:var(--b)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 3 14h7l-1 8 11-13h-7l1-7Z"/></svg>009 · 聪明≠赚钱</h3><p class="desc">认知必须通过执行力转成动作。愿意做事、愿意吃亏的人，总归能赚到钱。</p><span class="tag tag-b">心法 · 认知</span></div>
+    <div class="card"><h3 style="color:var(--r)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M16 8V6a4 4 0 0 0-8 0v2"/></svg>010 · 边界反击</h3><p class="desc">对方先打破边界与情谊时，你不再欠他真诚。不回应、断片、降级处理。</p><span class="tag tag-r">心法 · 边界</span></div>
+    <div class="card"><h3 style="color:var(--o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>011 · 持续子弹</h3><p class="desc">存量看家，增量续命——每月注入现金流，下跌时自动变加仓弹药。</p><span class="tag tag-o">心法 · 现金流</span></div>
+  </div>
+
+  <div class="sec"><h2>资本纪律 · 五条硬约束</h2><div class="sub">014-018 · 2026-12-02 战略对话沉淀 —— 关于钱、人、手段、人性与风险定价</div><div class="sec-line"></div></div>
+  <div class="grid g3">
+    <div class="card"><h3 style="color:var(--g)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>014 · 钱在我手</h3><p class="desc">钱可以交出去，但必须能拿回来：可监控、可撤回、有法律抓手。三问缺一，不做。</p><span class="tag tag-g">资本 · 前提</span></div>
+    <div class="card"><h3 style="color:var(--p)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="18" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M12 7.5v3M12 10.5 5 15.5M12 10.5 19 15.5"/></svg>015 · 人脉ABC</h3><p class="desc">A类不共钱、B类当合作方、C类客气而远、向上不仰视——先分层，再定默认动作。</p><span class="tag tag-p">资本 · 关系</span></div>
+    <div class="card"><h3 style="color:var(--r)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-8-4.5-8-10a5 5 0 0 1 9-2 5 5 0 0 1 9 2c0 5.5-8 10-8 10Z"/><path d="M9 12h6"/></svg>016 · 菩萨心肠·金刚手段</h3><p class="desc">对人可以好，事情必须按规则办。手段是合同与法律，不是欺骗与压榨。</p><span class="tag tag-r">资本 · 边界</span></div>
+    <div class="card"><h3 style="color:var(--b)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1Z"/><path d="M4 22v-7"/></svg>017 · 状态人性观</h3><p class="desc">没有绝对好人坏人，人是在不同状态下有不同思考方式。风控看条件，不看人品。</p><span class="tag tag-b">资本 · 识人</span></div>
+    <div class="card"><h3 style="color:var(--o)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>018 · 风险定价</h3><p class="desc">风险不是否决理由，是定价输入。给风险标概率和影响，用折价后的期望值决策。</p><span class="tag tag-o">资本 · 决策</span></div>
+    <div class="card" style="background:linear-gradient(135deg,#0f2440,#1e4076);color:#fff"><h3 style="color:#ffd9a0"><svg viewBox="0 0 24 24" fill="none" stroke="#c8963e" stroke-width="2" stroke-linecap="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>11月全景复盘</h3><p class="desc" style="color:#b9c6dc">99 个文件、20 个对话日、7 份尽调、实盘 −18.1%。四条主线 + 六条教训 + 缺口清单，全部摊开。</p><span class="tag tag-o" style="background:rgba(200,150,62,.2);color:#ffd9a0;border:1px solid rgba(200,150,62,.4)">点导航「11月复盘」查看</span></div>
+  </div>
+
+  <div class="sec"><h2>当前焦点</h2><div class="sub">本阶段最值得做的一件事</div><div class="sec-line"></div></div>
+  <div class="focus-box">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="4"/></svg>
+    <div>
+      <b>把仓位拉回体系 —— 这是12月唯一不能拖的事</b>
+      <p>11月复盘最硬的结论：体系写"单票≤5%"，实盘做的是"两只占80.4%"（地铁45.9%+冠盛34.5%），账户成本140.99万已超本金100万。先解决结构问题，再谈选股：地铁保留底仓滚仓T，冠盛按"减仓换股"路径分批处置。结构不对，任何一只票看对也没用。</p>
+    </div>
+  </div>
+
+  <div class="sec"><h2>系统迭代日志</h2><div class="sub">本系统会随你的认知持续迭代 —— 每次沉淀都是一次版本升级</div><div class="sec-line"></div></div>
+  <div class="tl">
+    <div class="t-item"><div class="t-time">V1</div><div class="t-dot"></div><div class="t-body"><b>2026-10-06 · 体系奠基</b><p>建立投资体系 V3 九课制、能力圈一页纸、思考原则库初版（001-003 通票/敦厚/边界）</p><span class="mk">已完成</span></div></div>
+    <div class="t-item"><div class="t-time">V2</div><div class="t-dot"></div><div class="t-body"><b>2026-10-13~18 · 商业实证</b><p>团队沟通提炼 004-007（轻资产/试点/红线/聚焦），思考原则库扩至七条，"一辆车"比喻成型</p><span class="mk">已完成</span></div></div>
+    <div class="t-item"><div class="t-time">V3</div><div class="t-dot"></div><div class="t-body"><b>2026-10-22 · 心法入库</b><p>人性思考与投资学习沉淀 008-011（知而不care/聪明≠赚钱/边界反击/持续子弹），四条心法 + 家与传承视图</p><span class="mk">已完成</span></div></div>
+    <div class="t-item"><div class="t-time">V4</div><div class="t-dot"></div><div class="t-body"><b>2026-10-22~24 · 预演执行与信息场</b><p>新增"人生推演舱"与"每周对照+复盘"闭环；10-24 对话思考沉淀 012 信息场、013 破茧，原则库扩至十三条</p><span class="mk">已完成</span></div></div>
+    <div class="t-item"><div class="t-time">V5</div><div class="t-dot"></div><div class="t-body"><b>2026-12-02 · 资本纪律与11月复盘</b><p>12-02 内部战略对话沉淀 014 钱在我手 / 015 人脉ABC / 016 菩萨心肠金刚手段 / 017 状态人性观 / 018 风险定价，原则库扩至十八条；新增「11月全景复盘」与「人脉地图」两个视图，把 30 万清念案、实盘背离、十条业务线摊开对照</p><span class="mk">当前版本</span></div></div>
+    <div class="t-item"><div class="t-time">V6+</div><div class="t-dot"></div><div class="t-body"><b>未来 · 与你同行</b><p>你的每一个"悟"、每一笔实盘复盘、每一次能力圈扩展，都会升级这个系统 —— 它是活的</p><span class="mk">持续中</span></div></div>
+  </div>
+</section>
+
+<!-- 以下视图由后续批次填充 -->
+<!-- ===== 视图：能力圈 ===== -->
+<section class="view" id="view-circle">
+  <div class="hero">
+    <h1>能力圈</h1>
+    <div class="hsub">圈内出手 · 圈边缘降权 · 圈外旁观 —— 边界不是限制，是保护</div>
+    <div class="hline"></div>
+    <div class="hstats">
+      <div class="hstat"><div class="v" style="color:#7fe0b4">4 领域</div><div class="k">核心圈重仓研究</div></div>
+      <div class="hstat"><div class="v">技术→产品→钱</div><div class="k">三层穿透验证</div></div>
+      <div class="hstat"><div class="v">3 类</div><div class="k">圈边缘降权参与</div></div>
+      <div class="hstat"><div class="v" style="color:#ffd9a0">季度</div><div class="k">重审一次边界</div></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>核心圈 · 我能重仓研究</h2><div class="sub">20年从业经验 + 一线产业感知 = 选股只从这里出发</div><div class="sec-line"></div></div>
+  <div class="coc-core">
+    <h3><svg viewBox="0 0 24 24" fill="none" stroke="#c8963e" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="#c8963e"/></svg>核心圈 = AI、算力、存储、算法模型 + 企业软件与数据合规</h3>
+    <div class="rule">选股只从这四个领域出发：个股必须过「五维≥3.5 + 估值分位 + 产业假设验证」；行业方向明确但公司不确定时，用行业 ETF 参与。我的产业雷达在这里最强 —— 先于市场看到订单、价格、客户行为的真实变化。</div>
+  </div>
+  <div class="tbl coc-tbl">
+    <div class="coc-title"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg>领域 × 三层穿透（技术 → 产品 → 钱）</div>
+    <table class="tbl">
+      <colgroup><col style="width:18%"><col style="width:27%"><col style="width:28%"><col style="width:27%"></colgroup>
+      <thead><tr><th>领域</th><th>技术层（我懂什么）</th><th>产品/市场层</th><th>钱层 + 产业验证信号</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>AI 大模型与算法</b><br/><span style="color:var(--faint);font-size:12px">从业20年主战场</span></td>
+          <td>大模型训练/微调/推理、RAG、Agent、Scaling Law、开源生态</td>
+          <td>企业级AI应用、行业模型、Agent落地；知道谁在真采购、谁是PPT公司</td>
+          <td>卖模型/卖方案/卖工具；信号：API价格战、企业付费意愿、Agent真实ROI、模型代差</td>
+        </tr>
+        <tr>
+          <td><b>算力基础设施</b><br/><span style="color:var(--faint);font-size:12px">GPU/服务器/IDC/光模块/液冷</span></td>
+          <td>GPU/ASIC架构差异、CUDA生态、算力集群部署、国产芯片代差</td>
+          <td>AI服务器、算力租赁、IDC上架；知道算力是"军火"、谁在军备竞赛</td>
+          <td>卖卡/卖服务器/卖算力/卖电；信号：大厂CapEx、订单排期、服务器涨价、液冷/电力配套</td>
+        </tr>
+        <tr>
+          <td><b>存储</b><br/><span style="color:var(--faint);font-size:12px">DRAM/NAND/HBM</span></td>
+          <td>存储颗粒技术、HBM封装与良率、接口协议；理解存储强周期本质</td>
+          <td>SSD/内存模组、企业级存储方案；知道周期位置（减产/涨价/扩产/过剩）</td>
+          <td>周期价差 + 技术溢价（HBM脱钩周期）；信号：合约价/现货价、库存水位、稼动率、原厂CapEx</td>
+        </tr>
+        <tr>
+          <td><b>企业软件与数据合规</b><br/><span style="color:var(--faint);font-size:12px">我的主营业务</span></td>
+          <td>大模型备案、数据安全、合规链路、企业服务软件架构（天天在做）</td>
+          <td>AI合规服务、企业数据治理；知道企业客户怎么买、续费逻辑、客单价</td>
+          <td>订阅费/项目费/咨询费；信号：续费率、客单价、政策催化、行业渗透率</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec"><h2>圈边缘 · 可参与但必须降权</h2><div class="sub">借助 ETF，不碰个股</div><div class="sec-line"></div></div>
+  <div class="grid g3">
+    <div class="card quad-cell quad-edge"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>消费 / 医药</h4><p>懂商业模式逻辑，但不懂行业细节（管线、渠道、品牌护城河）—— 雷达失灵区。只用宽基/行业ETF参与，不选个股。</p></div>
+    <div class="card quad-cell quad-edge"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M6 21V9l6-4 6 4v12M9 21v-6h6v6"/></svg>传统周期行业</h4><p>懂周期逻辑（供需错配→价格波动），但不懂行业成本结构细节（如猪周期）。可用周期框架+PB分位参与，仓位减半。</p></div>
+    <div class="card quad-cell quad-edge"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h7l-1 8 11-13h-7l1-7Z"/></svg>其他科技分支</h4><p>懂技术大方向，但不在我的一线信息圈内。只用ETF，除非出现我独有的产业验证信号。</p></div>
+  </div>
+
+  <div class="sec"><h2>圈外 · 坚决旁观</h2><div class="sub">看不懂的，宁可不赚</div><div class="sec-line"></div></div>
+  <div class="grid g3">
+    <div class="card quad-cell quad-out"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M9 9h6M9 13h4"/></svg>复杂金融衍生品</h4><p>杠杆、期权等，赔率被构造、规则不透明。一概不碰。</p></div>
+    <div class="card quad-cell quad-out"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/><circle cx="12" cy="12" r="4"/></svg>看不懂的"新概念"</h4><p>热度高但商业模式说不清，本质是零和博弈。不追热点，宁可错过。</p></div>
+    <div class="card quad-cell quad-out"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><path d="M9 12h6"/></svg>能力圈外的单一押注</h4><p>即使方向对，具体公司胜出不确定。用ETF代替，不赌个股。</p></div>
+  </div>
+
+  <div class="sec"><h2>自省区 · 我其实不懂但以为懂的</h2><div class="sub">诚实清单 —— 防止用产业自豪感定价</div><div class="sec-line"></div></div>
+  <div class="grid g2">
+    <div class="card quad-cell quad-core"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>我真懂的（可出手）</h4>
+      <ul style="padding-left:18px;font-size:12.5px;color:#3d4c68">
+        <li>AI技术路线哪个是真趋势、哪个是噱头</li>
+        <li>算力/存储的供需周期位置</li>
+        <li>企业软件怎么赚钱、客户怎么续费</li>
+        <li>管理层/技术团队有没有真本事</li>
+      </ul>
+    </div>
+    <div class="card quad-cell quad-mirror"><h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9"/><path d="M12 3v9l6 3"/></svg>我容易"以为懂"的（必须交给体系）</h4>
+      <ul style="padding-left:18px;font-size:12.5px;color:#3d4c68">
+        <li>懂技术 ≠ 懂这家公司的财务真相（现金流、应收、存货）</li>
+        <li>懂行业 ≠ 懂估值（看分位和DCF，不看自豪感）</li>
+        <li>懂国产替代方向 ≠ 懂哪家能赢（行业确定≠公司确定）</li>
+        <li>我的圈子回声 ≠ 市场共识（要主动找唱空观点）</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="focus-box" style="margin-top:18px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.9 5.7L20 9l-4.6 3.9L17 19l-5-3.4L7 19l1.6-6.1L4 9l6.1-.3L12 3Z"/></svg>
+    <div>
+      <b>三条使用铁律</b>
+      <p>① 圈内出手、圈边缘降权、圈外旁观；② 每次买入前自问：这笔钱赚的是"产业认知的钱"还是"市场情绪的钱"？只赚前者；③ 每季度重审一次边界 —— 扩展靠验证，不靠自信。</p>
+    </div>
+  </div>
+</section>
+<!-- ===== 视图：投资体系 ===== -->
+<section class="view" id="view-invest">
+  <div class="hero">
+    <h1>投资体系 · 九课速览</h1>
+    <div class="hsub">直觉给方向 · 五维给验证 · 纪律给保护 —— 三者缺一不可</div>
+    <div class="hline"></div>
+    <div class="hstats">
+      <div class="hstat"><div class="v" style="color:#7fe0b4">3 种钱</div><div class="k">β / α / 零和</div></div>
+      <div class="hstat"><div class="v">五维宪法</div><div class="k">≥4.0 出手 · &lt;3.0 回避</div></div>
+      <div class="hstat"><div class="v">4 闸门</div><div class="k">选股漏斗</div></div>
+      <div class="hstat"><div class="v">10 铁律</div><div class="k">纪律红线</div></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>第一课 · 你赚的到底是什么钱</h2><div class="sec-line"></div></div>
+  <div class="grid g3">
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18"/><path d="M5 21V8l7-5 7 5v13"/></svg>① 市场的钱 β</h3><p class="desc">经济在增长、企业在盈利，市场水位上升，持有指数就能分到。<b>你能稳定获得</b> —— 宽基ETF长期持有即可。</p><span class="tag tag-g">主力 · 底仓</span></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 3 14h7l-1 8 11-13h-7l1-7Z"/></svg>② 超越市场的钱 α</h3><p class="desc">你比市场更早、更准地发现好公司，或以更便宜的价格买到。<b>你最有条件</b> —— 20年科技产业洞察正是α的稀有来源。</p><span class="tag tag-o">卫星 · 认知变现</span></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M8.5 9.5h7"/></svg>③ 交易对手的钱</h3><p class="desc">低买高卖赚差价，本质是有人高买低卖亏给你的。<b>短线是负和游戏</b> —— 别把产业直觉浪费在日内波动上。</p><span class="tag tag-r">坚决不靠</span></div>
+  </div>
+
+  <div class="sec"><h2>第二课 · 周洛华五维宪法</h2><div class="sub">决策层 &gt; 估值层 &gt; 时机层，先过五维关，再看价格</div><div class="sec-line"></div></div>
+  <div class="tbl">
+    <table class="tbl">
+      <colgroup><col style="width:20%"><col style="width:12%"><col style="width:34%"><col style="width:34%"></colgroup>
+      <thead><tr><th>维度</th><th>权重</th><th>核心问题</th><th>科技行业怎么看</th></tr></thead>
+      <tbody>
+        <tr><td><b>估值任责论</b></td><td><span class="tag tag-g">25%</span></td><td>管理层有切肤之痛吗？地位来自能力还是权力？</td><td>创始人/技术灵魂人物还掌舵吗？技术是自研还是买来的？</td></tr>
+        <tr><td><b>货币信任论</b></td><td><span class="tag tag-g">20%</span></td><td>公司诚实吗？赚的是真钱吗？有定价权吗？</td><td>高研发下利润是纸面还是现金流？客户持续付费还是项目制？</td></tr>
+        <tr><td><b>金融进化论</b></td><td><span class="tag tag-g">20%</span></td><td>能穿越周期吗？反脆弱吗？风险补偿够吗？</td><td>技术代际更替时能活下来吗？现金流撑得过研发黑洞期吗？</td></tr>
+        <tr><td><b>时间游戏论</b></td><td><span class="tag tag-g">20%</span></td><td>创造时间还是消耗时间？靠能力还是靠关系？</td><td>在复利积累技术壁垒，还是做项目外包的存量生意？</td></tr>
+        <tr><td><b>市场本质论</b></td><td><span class="tag tag-g">15%</span></td><td>市场自由吗？参与者理性吗？秩序健康吗？</td><td>充分竞争，还是被巨头/政策锁定？</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card"><div class="num-row"><span class="big" style="color:var(--g)">≥ 4.0</span></div><p class="desc" style="margin-top:6px">价值根基牢固 → 进入研究池，等价格合适即可纳入观察。</p></div>
+    <div class="card"><div class="num-row"><span class="big" style="color:var(--o)">3.0-3.9</span></div><p class="desc" style="margin-top:6px">根基一般 → 条件关注，等价格提供安全边际或基本面改善。</p></div>
+    <div class="card"><div class="num-row"><span class="big" style="color:var(--r)">&lt; 3.0</span></div><p class="desc" style="margin-top:6px">根基不牢 → 回避，无论价格多便宜（便宜可能是价值陷阱）。</p></div>
+  </div>
+
+  <div class="sec"><h2>第三课 · 资产配置与ETF打法</h2><div class="sub">人生阶段 → 资金角色 → 工具纪律</div><div class="sec-line"></div></div>
+  <div class="grid g3">
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12v8h16v-8"/><path d="M2 8h20l-2-4H4L2 8Z"/></svg>稳固基础盘 → 底仓</h3><p class="desc">求稳、求现金流、低换手。宽基ETF（沪深300/中证A500）+ 红利ETF。阶梯式分批加仓，越跌越买，每档买入额度的1/4。</p></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 3 14h7l-1 8 11-13h-7l1-7Z"/></svg>挑战新可能 → 卫星仓</h3><p class="desc">求α、求认知变现、允许波动。科技行业ETF + 五维筛选个股。单票≤5%、单策略≤10%、严格止损。</p></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><path d="M12 8v4M12 16h.01"/></svg>应对不确定 → 机动仓</h3><p class="desc">高流动性、保本。货币基金/短债/现金。平时不动，只在"黄金坑"（大盘-20%以上）或新机遇时动用。</p></div>
+  </div>
+  <details class="acc"><summary>多账户独立止盈 + 年度再平衡（执行细则）</summary><div class="acc-body">
+    <table class="tbl">
+      <colgroup><col style="width:22%"><col style="width:40%"><col style="width:38%"></colgroup>
+      <thead><tr><th>环节</th><th>规则</th><th>举例</th></tr></thead>
+      <tbody>
+        <tr><td><b>加仓触发</b></td><td>按点位/估值分档，越跌越买</td><td>指数每下跌5%加一档，每档买底仓额度的1/4</td></tr>
+        <tr><td><b>估值锚</b></td><td>参考PE/PB历史分位</td><td>分位&lt;30%开始加仓，&lt;10%加重仓</td></tr>
+        <tr><td><b>止盈触发</b></td><td>多账户独立核算，各自止盈</td><td>账户A涨20%止盈一半；账户B继续持有</td></tr>
+        <tr><td><b>再平衡</b></td><td>每年1次，恢复目标比例</td><td>底仓占比超标就赎回补卫星仓，反之亦然</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:8px">多账户独立止盈的思维逻辑：把资金拆成几个独立账户、各自执行"到达目标就止盈"的机械规则 —— 避免情绪化一把梭，总有一部分在落袋，让表现好的账户继续跑。</p>
+  </div></details>
+
+  <div class="sec"><h2>第四课 · 选股漏斗与产业直觉</h2><div class="sub">四道闸门全部通过才出手</div><div class="sec-line"></div></div>
+  <div class="funnel">
+    <div class="fn"><span class="n">1</span>行业/赛道 · 未来3-5年向上？<span class="d">产业雷达 + 景气度</span></div>
+    <div class="fn"><span class="n">2</span>公司质量 · 五维≥3.5<span class="d">周洛华五维评分</span></div>
+    <div class="fn"><span class="n">3</span>估值安全边际 · 分位+DCF<span class="d">PE/PB/PS历史分位</span></div>
+    <div class="fn"><span class="n">4</span>时机确认 · 横盘/均线/资金流<span class="d">技术面执行层</span></div>
+  </div>
+  <details class="acc"><summary>产业直觉工程化四步法（你的独门武器）</summary><div class="acc-body">
+    <div class="step-tabs" style="margin:0 0 10px">
+      <div class="step-tab on"><span class="sn">STEP 1</span><b>直觉 → 假设</b><span class="sd">翻译成可检验的话</span></div>
+      <div class="step-tab"><span class="sn">STEP 2</span><b>假设 → 验证点</b><span class="sd">2-3个领先指标</span></div>
+      <div class="step-tab"><span class="sn">STEP 3</span><b>验证 → 证据分级</b><span class="sd">强/中/弱三级</span></div>
+      <div class="step-tab"><span class="sn">STEP 4</span><b>证据 → 仓位</b><span class="sd">强→10% 中→5%</span></div>
+    </div>
+    <p style="font-size:13px;color:#3d4c68">把"我感觉这个领域能起来"写成一句可检验的命题 → 拆出2-3个先于财报的产业信号（价格/订单/库存/客户动作）→ 分级：强证据（财报订单/官方数据）、中证据（产业链调研/渠道反馈）、弱证据（行业讨论/直觉本身）→ 证据强度决定仓位上限。答不上"什么信号出现我会认错"，说明假设还没成型，不能买。</p>
+  </div></details>
+
+  <div class="sec"><h2>第五课 · 交易策略</h2><div class="sub">何时买 · 何时卖</div><div class="sec-line"></div></div>
+  <div class="grid g3">
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>建仓 · 永远分批</h3>
+      <p class="desc">倒金字塔（越跌越买，左侧）；正金字塔（确认后加码，右侧）；均线回踩MA20/MA60企稳再买。分批的本质：用平均成本换取不犯错。</p></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg>止盈 · 五法任选</h3>
+      <p class="desc">目标位止盈 / 移动止盈（最高价回撤10%）/ 分批止盈（20%卖1/3、40%卖1/3）/ 估值止盈（历史高分位）/ 逻辑止盈（产业假设兑现就走）。</p></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l-3 2"/></svg>止损 · 三选一必须有</h3>
+      <p class="desc">价格止损（破箱底/MA60）/ 金额止损（单笔≤总资金2-3%）/ <b>逻辑止损（最重要）</b>：当初买入的产业假设被证伪，无条件离场。</p></div>
+  </div>
+
+  <div class="sec"><h2>第六课 · 十大铁律 + 心魔</h2><div class="sub">策略决定能赚多少 · 纪律决定不会亏光</div><div class="sec-line"></div></div>
+  <div class="tbl">
+    <table class="tbl">
+      <colgroup><col style="width:6%"><col style="width:40%"><col style="width:54%"></colgroup>
+      <thead><tr><th>#</th><th>铁律</th><th>思维逻辑</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>不借钱、不加杠杆投资</td><td>杠杆把波动变成永久性损失</td></tr>
+        <tr><td>2</td><td>单票仓位 ≤ 总资金5%</td><td>即使看错，损失可控</td></tr>
+        <tr><td>3</td><td>单笔亏损 ≤ 总资金2-3%，触发即走</td><td>连续错10次也只亏20-30%</td></tr>
+        <tr><td>4</td><td>买入前先写"卖出条件"</td><td>防止被情绪绑架（处置效应）</td></tr>
+        <tr><td>5</td><td>不追涨停、不追热点</td><td>热点股的定价权不在你手里</td></tr>
+        <tr><td>6</td><td>不摊平亏损的"价值陷阱"</td><td>基本面坏的票越加越深</td></tr>
+        <tr><td>7</td><td>不用急钱、不把生活资金投入股市</td><td>被迫卖出的时机永远是最差的</td></tr>
+        <tr><td>8</td><td>不做看不懂的品种</td><td>能力圈外一律旁观（或只用ETF）</td></tr>
+        <tr><td>9</td><td>记录每一笔交易，每周复盘</td><td>复盘是唯一的"经验复利"来源</td></tr>
+        <tr><td>10</td><td>每年只做1-2次重大决策，其余时间等待</td><td>投资是"少即是多"</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <details class="acc"><summary>科技投资者的五个专属心魔（比恐惧更危险）</summary><div class="acc-body">
+    <table class="tbl">
+      <colgroup><col style="width:18%"><col style="width:44%"><col style="width:38%"></colgroup>
+      <thead><tr><th>心魔</th><th>表现</th><th>破解</th></tr></thead>
+      <tbody>
+        <tr><td>① 产业自豪感</td><td>"我懂这个行业，所以我的判断一定对"——重仓、不设止损</td><td>产业判断≠股价判断≠估值判断，分开记账</td></tr>
+        <tr><td>② 技术恋物癖</td><td>因为技术先进就买，不管它赚不赚钱</td><td>回到五维：技术壁垒最终体现在现金流和定价权</td></tr>
+        <tr><td>③ 路径依赖</td><td>用过去20年的经验套未来</td><td>每轮产业周期都不同，用验证信号检验</td></tr>
+        <tr><td>④ 圈子回声</td><td>只和同行聊，听到的都是"看好"</td><td>主动找唱空观点，看价格是否已price-in</td></tr>
+        <tr><td>⑤ 时间错位</td><td>产业逻辑需3年兑现，却用3个月耐心持有</td><td>建仓前写"兑现时间表"</td></tr>
+      </tbody>
+    </table>
+  </div></details>
+
+  <div class="sec"><h2>第七课 · 融会贯通</h2><div class="sub">产业×金融双语，与高端金融人才对话</div><div class="sec-line"></div></div>
+  <div class="grid g3">
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2Z"/></svg>L1 认知层</h3><p class="desc">"您觉得当前市场整体估值处于什么分位？宽基指数现在适合分批建仓吗？" —— 问β，不问代码，立刻显得有框架。</p></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2Z"/><path d="M9 9h6M9 13h6"/></svg>L2 方法论层</h3><p class="desc">"我做产业驱动的价值投资：先看行业景气周期，再用五维框架筛公司……您怎么看科技股在这个体系里的仓位上限？"</p></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h12a2 2 0 0 1 2 2v16l-4-2-4 2-4-2-4 2V5a2 2 0 0 1 2-2Z"/><path d="M9 12h6"/></svg>L3 证伪层</h3><p class="desc">"我的假设是存储周期见底+HBM结构性放量，什么数据出现会证伪这个假设？" —— 高手最欣赏能提出可证伪问题的人。</p></div>
+  </div>
+  <div class="focus-box" style="margin-top:14px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.9 5.7L20 9l-4.6 3.9L17 19l-5-3.4L7 19l1.6-6.1L4 9l6.1-.3L12 3Z"/></svg>
+    <div>
+      <b>对话心法</b>
+      <p>你在金融圈的价值，不是"比他们更懂金融"，而是"提供他们拿不到的一手产业信号"。对方说估值模型，你接产业事实；对方说产业故事，你接估值框架。这种互补，就是"融会贯通"。尽调报告只当行业教材、风险案例库、对话素材 —— 永不作为决策依据。</p>
+    </div>
+  </div>
+</section>
+<!-- ===== 视图：原则库 ===== -->
+<section class="view" id="view-principles">
+  <div class="hero">
+    <h1>思考原则库</h1>
+    <div class="hsub">每条原则 = 一个悟 × 四步沉淀 × 全场景复用 —— 原则只会越攒越厚</div>
+    <div class="hline"></div>
+    <div class="hstats">
+      <div class="hstat"><div class="v" id="principleCount" style="color:#7fe0b4">11 条</div><div class="k">已入库原则</div></div>
+      <div class="hstat"><div class="v">4 步</div><div class="k">沉淀模板</div></div>
+      <div class="hstat"><div class="v">3 场景</div><div class="k">投资/商业/人生</div></div>
+      <div class="hstat"><div class="v">1 辆车</div><div class="k">七原则集成</div></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>四步沉淀模板</h2><div class="sub">每个感悟都按这四步处理，不浪费任何一个"悟"</div><div class="sec-line"></div></div>
+  <div class="grid g4">
+    <div class="card"><div class="step-tab" style="min-width:0"><span class="sn">STEP 1</span><b>底层思维识别</b><span class="sd">背后是什么思维习惯/心理谬误？</span></div></div>
+    <div class="card"><div class="step-tab" style="min-width:0"><span class="sn">STEP 2</span><b>普适原理升维</b><span class="sd">从"一件事"升成一句放之四海的道理</span></div></div>
+    <div class="card"><div class="step-tab" style="min-width:0"><span class="sn">STEP 3</span><b>体系映射</b><span class="sd">投资/商业/人生 各自对应什么规则</span></div></div>
+    <div class="card"><div class="step-tab" style="min-width:0"><span class="sn">STEP 4</span><b>执行规则</b><span class="sd">落成1-3条可检查、可照做的动作</span></div></div>
+  </div>
+
+  <div class="sec"><h2>已入库原则 001-011</h2><div class="sub" id="principles-sub"></div><div class="sec-line"></div></div>
+  <div id="principleList"></div>
+
+  <div class="sec"><h2>案例库 · 放进体系的正反面教材</h2><div class="sec-line"></div></div>
+  <div class="grid g3">
+    <div class="card"><h3 style="color:var(--r)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>案例 A · 香港保险杠杆</h3>
+      <p class="desc">6万美金撬动50-60万贷款买保险，承诺年化约10% —— 但兑现率是最大风险：保诚过去10年兑现率极低（承诺3%只兑现30%≈实得1%）。</p>
+      <span class="chip">杠杆+承诺+锁定三重叠加</span>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:8px"><b style="color:var(--r)">教训：</b>承诺收益不是收益，是话术。与"不借钱不加杠杆"铁律直接冲突。要碰，先按原则005做试点验证。</p>
+    </div>
+    <div class="card"><h3 style="color:var(--r)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>案例 B · 芜湖数据中心</h3>
+      <p class="desc">花17亿买指标、楼盖好了没钱买服务器，半拉子工程。"没有100亿现金不要碰重资产。"</p>
+      <span class="chip">重资产 = 交出选择权</span>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:8px"><b style="color:var(--r)">教训：</b>资产不产生现金流时，规模越大死得越快。呼应原则004轻资产。</p>
+    </div>
+    <div class="card"><h3 style="color:var(--g)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>案例 C · 徐州10案试点</h3>
+      <p class="desc">10个案件试点 → 11/15复盘 → 达标才扩到100-500个。商业里已经做对了，投资里要照做。</p>
+      <span class="chip">先验证再放大</span>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:8px"><b style="color:var(--g)">启示：</b>这是原则005的活案例 —— 你的商业直觉和投资纪律本是同一套逻辑。</p>
+    </div>
+  </div>
+
+  <div class="sec"><h2>挂接表 · 原则 × 体系位置</h2><div class="sub">每条原则都能在手册里找到落点</div><div class="sec-line"></div></div>
+  <div class="tbl" style="overflow-x:auto">
+    <table class="tbl" style="min-width:620px">
+      <colgroup><col style="width:22%"><col style="width:22%"><col style="width:56%"></colgroup>
+      <thead><tr><th>原则</th><th>挂接章节</th><th>具体对应</th></tr></thead>
+      <tbody>
+        <tr><td>001 通票</td><td>第五课 5.3 / 第六课 #6</td><td>逻辑止损（证伪无条件离场）；不摊平价值陷阱；买入前先写卖出条件</td></tr>
+        <tr><td>002 敦厚</td><td>第二课 2.1</td><td>五维信任论/任责论——选厚道公司，管理层诚信是硬门槛</td></tr>
+        <tr><td>003 边界谨言</td><td>第二课 2.1 / 第四课 4.2</td><td>把臆想当事实的管理层=诚信红旗；不追热点、不打听内幕、不透持仓</td></tr>
+        <tr><td>004 轻资产</td><td>第三课 3.2 / 第六课 #1 #7</td><td>现金是仓位（期权价值）；不借钱不加杠杆；不用急钱</td></tr>
+        <tr><td>005 试点</td><td>第四课 4.4</td><td>直觉工程化四步法——强假设+中证据先半仓试错（≤5%）；分批建仓</td></tr>
+        <tr><td>006 红线</td><td>第六课 十大铁律 / 第二课 2.3</td><td>铁律即红线清单；决策层&gt;估值层&gt;时机层，不越级</td></tr>
+        <tr><td>007 聚焦</td><td>第六课 #10 / 第四课 4.1</td><td>每年只做1-2次决策；能力圈内、观察池等触发</td></tr>
+        <tr><td>008 知而不care</td><td>第二课 2.2 / 第六课 6.1</td><td>克制"产业自豪感"等心魔——知道但不被扰动；情绪只做信号不做理由</td></tr>
+        <tr><td>009 聪明≠赚钱</td><td>第四课 4.4 / 第五课 5.1</td><td>认知必须通过体系转成动作；分批建仓=执行力；不让"想得明白"代替"做得到"</td></tr>
+        <tr><td>010 边界反击</td><td>第六课 #4 / 第二课 2.1</td><td>公司先失信不恋战（信任破裂无须再给机会）；先写卖出条件再买入</td></tr>
+        <tr><td>011 持续子弹</td><td>第三课 3.2 机动仓 / 第五课 5.1 分批</td><td>机动仓10%=存量子弹，主业现金流=增量子弹；每月固定注入、12个月生活费隔离</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<!-- ===== 视图：每日思考 ===== -->
+<section class="view" id="view-journal">
+  <div class="hero">
+    <h1>每日思考</h1>
+    <div class="hsub">记录每一个"悟" → 四步沉淀为原则 → 融入投资、生意与人生</div>
+    <div class="hline"></div>
+    <div class="hstats">
+      <div class="hstat"><div class="v" id="jCount" style="color:#7fe0b4">0 条</div><div class="k">已记录思考</div></div>
+      <div class="hstat"><div class="v">四步</div><div class="k">沉淀模板</div></div>
+      <div class="hstat"><div class="v" id="jPend">0</div><div class="k">待沉淀</div></div>
+      <div class="hstat"><div class="v" style="color:#ffd9a0">本地保存</div><div class="k">可导出备份</div></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>记录新思考</h2><div class="sub">按四步模板填写，可直接沉淀为原则</div><div class="sec-line"></div></div>
+  <div class="j-form">
+    <div class="row2">
+      <div class="field"><label>日期</label><input type="date" class="input" id="jDate"></div>
+      <div class="field"><label>标题 / 场景</label><input type="text" class="input" id="jTitle" placeholder="如：景区带娃的感悟 / 和XX的合作反思"></div>
+    </div>
+    <div class="field"><label>感悟原文</label><textarea class="area" id="jOrig" placeholder="写下你的原话，原样保留，越具体越好……"></textarea></div>
+    <div class="step-tabs">
+      <div class="step-tab"><span class="sn">STEP 1</span><b>底层思维识别</b><span class="sd">背后是什么思维习惯/心理谬误？</span></div>
+      <div class="step-tab"><span class="sn">STEP 2</span><b>普适原理升维</b><span class="sd">升成一句放之四海的道理</span></div>
+      <div class="step-tab"><span class="sn">STEP 3</span><b>体系映射</b><span class="sd">投资/商业/人生各一条</span></div>
+      <div class="step-tab"><span class="sn">STEP 4</span><b>执行规则</b><span class="sd">1-3条可照做的动作</span></div>
+    </div>
+    <div class="field"><label>底层思维（①）</label><input type="text" class="input" id="jS1" placeholder="如：被已付出的成本绑架（沉没成本谬误）"></div>
+    <div class="field"><label>普适原理（②）</label><input type="text" class="input" id="jS2" placeholder="如：决策只允许基于现在与未来"></div>
+    <div class="row2">
+      <div class="field"><label>投资映射（③）</label><input type="text" class="input" id="jS3a" placeholder="如：卖出不看成本价"></div>
+      <div class="field"><label>商业映射（③）</label><input type="text" class="input" id="jS3b" placeholder="如：项目该砍就砍"></div>
+    </div>
+    <div class="field"><label>人生映射（③）</label><input type="text" class="input" id="jS3c" placeholder="如：戒掉'来都来了'"></div>
+    <div class="field"><label>执行规则（④）</label><textarea class="area" id="jS4" style="min-height:60px" placeholder="规则A：…… 规则B：…… 规则C：……"></textarea></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+      <button class="btn btn-amber" id="btnSaveJournal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>保存思考</button>
+      <button class="btn btn-ghost" id="btnSaveAsPrinciple">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>保存并沉淀为原则</button>
+    </div>
+    <p class="hint" style="font-size:12px;color:var(--faint);margin-top:8px">"保存并沉淀为原则"会自动生成原则008，进入原则库；也可只保存思考，稍后再沉淀。</p>
+  </div>
+
+  <div class="sec"><h2>思考历史</h2><div class="sub">按时间倒序</div><div class="sec-line"></div></div>
+  <div id="journalList"><div class="empty">还没有思考记录。把你今天的一个"悟"写下来 —— 系统会帮你把它变成可复用的决策资产。</div></div>
+
+  <div class="data-tools">
+    <button class="btn btn-ghost btn-sm" id="btnExport">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>导出数据（JSON备份）</button>
+    <button class="btn btn-ghost btn-sm" id="btnImport">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></svg>导入数据</button>
+    <input type="file" id="importFile" accept="application/json" style="display:none">
+  </div>
+</section>
+
+<!-- ===== 视图：观察池 ===== -->
+<section class="view" id="view-watchlist">
+  <div class="hero">
+    <h1>科技观察池</h1>
+    <div class="hsub">守株待兔的等待 —— 不是每天找机会，是每天对比池里的票有没有到触发价</div>
+    <div class="hline"></div>
+    <div class="hstats">
+      <div class="hstat"><div class="v" id="wCount" style="color:#7fe0b4">0 只</div><div class="k">池内标的</div></div>
+      <div class="hstat"><div class="v">4 领域</div><div class="k">AI/算力/存储/模型</div></div>
+      <div class="hstat"><div class="v" style="color:#ffd9a0">触发价</div><div class="k">到了才出手</div></div>
+      <div class="hstat"><div class="v">止损位</div><div class="k">提前定好</div></div>
+    </div>
+  </div>
+
+  <div class="watch-form">
+    <div class="row2">
+      <div class="field"><label>名称 / 代码</label><input type="text" class="input" id="wName" placeholder="如：某光模块龙头 / 002860"></div>
+      <div class="field"><label>产业链位置</label>
+        <select class="select" id="wSector">
+          <option value="AI应用">AI应用</option>
+          <option value="AI模型">AI模型</option>
+          <option value="算力-芯片">算力-芯片</option>
+          <option value="算力-服务器">算力-服务器</option>
+          <option value="算力-光模块">算力-光模块</option>
+          <option value="算力-IDC/液冷">算力-IDC/液冷</option>
+          <option value="存储-原厂">存储-原厂</option>
+          <option value="存储-HBM">存储-HBM</option>
+          <option value="存储-模组">存储-模组</option>
+          <option value="企业软件/合规">企业软件/合规</option>
+          <option value="其他">其他</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>策略范式</label>
+        <select class="select" id="wStyle">
+          <option value="价值潜伏">价值潜伏（低位横盘）</option>
+          <option value="事件博弈">事件博弈（定增破发）</option>
+          <option value="周期反转">周期反转（左侧布局）</option>
+          <option value="趋势跟随">趋势跟随（右侧确认）</option>
+        </select>
+      </div>
+      <div class="field"><label>五维评分</label>
+        <select class="select" id="wScore">
+          <option value="">待评估</option>
+          <option value="4.0+">4.0+ 强</option>
+          <option value="3.5-3.9">3.5-3.9 中上</option>
+          <option value="3.0-3.4">3.0-3.4 一般</option>
+          <option value="&lt;3.0">&lt;3.0 回避</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>产业假设（直觉 → 可检验命题）</label><input type="text" class="input" id="wHypo" placeholder="如：HBM因AI训练持续扩张，未来12个月供给仍紧张，价格上行"></div>
+    <div class="row2">
+      <div class="field"><label>观察触发价</label><input type="text" class="input" id="wTrigger" placeholder="如：回踩MA60 且 PE分位&lt;40%"></div>
+      <div class="field"><label>止损位 / 证伪信号</label><input type="text" class="input" id="wStop" placeholder="如：跌破两年低点 或 订单证伪"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <button class="btn btn-amber" id="btnAddWatch">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>加入观察池</button>
+    </div>
+  </div>
+
+  <div class="sec"><h2>池内标的</h2><div class="sub">点击删除按钮可移除</div><div class="sec-line"></div></div>
+  <div id="watchList"><div class="empty">观察池为空。按第四课的方法，在 AI/算力/存储/算法模型 各选 2-3 个候选放进来，填好假设与触发价。</div></div>
+</section>
+<!-- ===== 视图：行动规划 ===== -->
+<section class="view" id="view-roadmap">
+  <div class="hero">
+    <h1>未来二十年行动规划</h1>
+    <div class="hsub">前二十年完成建设 · 后二十年知行合一 —— 让系统复利运转，让新可能自然发生</div>
+    <div class="hline"></div>
+    <div class="hstats">
+      <div class="hstat"><div class="v" style="color:#7fe0b4">2026-2046</div><div class="k">二十年跨度</div></div>
+      <div class="hstat"><div class="v">4 阶段</div><div class="k">稳固→跃迁→绽放→传承</div></div>
+      <div class="hstat"><div class="v">90 天</div><div class="k">当前执行单元</div></div>
+      <div class="hstat"><div class="v" style="color:#ffd9a0">1 年</div><div class="k">里程碑节奏</div></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>二十年总览</h2><div class="sub">四个阶段，每个五年一个主题</div><div class="sec-line"></div></div>
+  <div class="timeline-h" style="margin-bottom:26px">
+    <div class="t-base"></div>
+    <div class="t-mark" style="left:6%"><div class="dot"></div><div class="yr">2026</div><div class="ph">起跑</div></div>
+    <div class="t-mark" style="left:29%"><div class="dot"></div><div class="yr">2031</div><div class="ph">稳固期</div></div>
+    <div class="t-mark" style="left:52%"><div class="dot"></div><div class="yr">2036</div><div class="ph">跃迁期</div></div>
+    <div class="t-mark" style="left:75%"><div class="dot"></div><div class="yr">2041</div><div class="ph">绽放期</div></div>
+    <div class="t-mark" style="left:96%"><div class="dot"></div><div class="yr">2046</div><div class="ph">传承</div></div>
+  </div>
+  <div class="road-grid">
+    <div class="road-card">
+      <div class="rk">2026-2031 · 稳固期</div>
+      <h4>打地基 · 系统跑通</h4>
+      <ul>
+        <li>完成90天路线图，投资体系V1.0跑通</li>
+        <li>底仓ETF完成第一轮阶梯建仓</li>
+        <li>科技观察池成熟，产业雷达校准完成</li>
+        <li class="okc">原则库持续沉淀，每季度重审能力圈</li>
+        <li>主业现金流稳，家庭/健康基本面不动</li>
+      </ul>
+    </div>
+    <div class="road-card">
+      <div class="rk">2031-2036 · 跃迁期</div>
+      <h4>提能力 · 认知复利</h4>
+      <ul>
+        <li>卫星仓α验证成熟，形成稳定超额来源</li>
+        <li>产业×金融双语对话自如，人脉网络深化</li>
+        <li>跳出固有观念：探索1-2个新可能性（事业/投资/生活）</li>
+        <li>原则库20条+，决策系统成为第二本能</li>
+      </ul>
+    </div>
+    <div class="road-card">
+      <div class="rk">2036-2041 · 绽放期</div>
+      <h4>见成果 · 复利加速</h4>
+      <ul>
+        <li>资产规模进入复利加速区间（第15-20年效应）</li>
+        <li>从"交易者"升级为"资产配置者"，决策频率更低</li>
+        <li>事业进入收获期，考虑传承与接班安排</li>
+        <li>孩子独立，家庭进入新阶段</li>
+      </ul>
+    </div>
+    <div class="road-card">
+      <div class="rk">2041-2046 · 传承期</div>
+      <h4>定格局 · 传承有序</h4>
+      <ul>
+        <li>资产保全优先于收益，风险管理升为第一目标</li>
+        <li>把二十年的知行体系传给下一代</li>
+        <li>完成人生第三阶段的转换准备</li>
+        <li class="pend">待你在第15年时重新审视与修订</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec"><h2>当前执行 · 90天路线图</h2><div class="sub">第1-2周已完成打勾</div><div class="sec-line"></div></div>
+  <div class="grid g2">
+    <div class="card" style="border-color:#b9ddca;background:#f7fcf9">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>第1-2周 · 搭底座 <span class="tag tag-g">已完成</span></h3>
+      <ul style="padding-left:18px;font-size:13px;color:#3d4c68">
+        <li class="okc">《我的能力圈》一页纸定稿（核心圈4领域三层穿透）</li>
+        <li class="okc">思考原则库 001-011 入库（含商业案例库3则 + 心法4条）</li>
+        <li class="pend">定下资金结构：底仓60-70% / 卫星20-30% / 机动10%</li>
+        <li class="pend">用四步法写第一份产业假设卡</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>第3-4周 · 建观察池</h3>
+      <ul style="padding-left:18px;font-size:13px;color:#3d4c68">
+        <li>AI算力/存储/模型/应用 各选2-3个候选入池</li>
+        <li>每只填：产业假设、验证信号、五维、触发价、止损位</li>
+        <li>给ETF底仓定加仓档位表</li>
+        <li>开始每周记录产业信号（价格/订单/库存）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 3 14h7l-1 8 11-13h-7l1-7Z"/></svg>第5-8周 · 小仓位试错</h3>
+      <ul style="padding-left:18px;font-size:13px;color:#3d4c68">
+        <li>按体系执行1-2笔（原则005试点）</li>
+        <li>严格记录：假设、证据等级、买入理由、卖出条件、情绪</li>
+        <li>每周复盘：按纪律做了吗？踩了哪个心魔？</li>
+        <li>至少1次用"产业×金融双语"聊一个话题</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><path d="M12 8v4M12 16h.01"/></svg>第9-12周 · 复盘迭代</h3>
+      <ul style="padding-left:18px;font-size:13px;color:#3d4c68">
+        <li>回看每笔交易：假设被验证了吗？信号准不准？</li>
+        <li>修正"产业雷达校准表"：哪些信号有效、哪些无效</li>
+        <li>找出最常犯的1个心魔，针对性设防</li>
+        <li>沉淀《投资体系 V1.0 复盘报告》</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec"><h2>年度里程碑节奏</h2><div class="sub">每年一个动作，十年自成体系</div><div class="sec-line"></div></div>
+  <div class="tl">
+    <div class="t-item"><div class="t-time">每年1月</div><div class="t-dot"></div><div class="t-body"><b>年度体检</b><p>重审能力圈边界、原则库复盘、更新二十年规划</p><span class="mk">习惯化</span></div></div>
+    <div class="t-item"><div class="t-time">每季度</div><div class="t-dot"></div><div class="t-body"><b>季度校准</b><p>观察池增减、产业雷达校准、再平衡检查</p><span class="mk">节奏化</span></div></div>
+    <div class="t-item"><div class="t-time">每周</div><div class="t-dot"></div><div class="t-body"><b>周复盘</b><p>交易日志、产业信号记录、心魔检查</p><span class="mk">日常化</span></div></div>
+    <div class="t-item"><div class="t-time">每日</div><div class="t-dot"></div><div class="t-body"><b>每日思考</b><p>一个"悟" → 四步沉淀 → 原则入库（本系统每日思考模块）</p><span class="mk">知行合一</span></div></div>
+  </div>
+
+  <div class="focus-box" style="margin-top:20px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="4"/></svg>
+    <div>
+      <b>老师最后的叮嘱</b>
+      <p>前二十年你证明了你有判断力；后二十年要做的不是"再证明一次判断力"，而是把判断力装进一台不会失控的机器里 —— 直觉给方向，五维给验证，纪律给保护。创业是"赢了通吃"，投资是"活得久才赢"。这台《知行二十年》系统，就是你那台机器。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：家与传承 ===== -->
+<section class="view" id="view-family">
+  <div class="hero">
+    <h1>家与传承</h1>
+    <div class="hsub">基本盘第一 · 孩子12-18岁黄金陪伴期 —— 培养链接能力优先于应试</div>
+    <div class="hline"></div>
+    <div class="hstats">
+      <div class="hstat"><div class="v" style="color:#7fe0b4">米娅</div><div class="k">16岁 · 艺术生 · 导演/剪辑路线</div></div>
+      <div class="hstat"><div class="v" style="color:#ffd9a0">1.5年</div><div class="k">审美攻坚窗口</div></div>
+      <div class="hstat"><div class="v">2 条</div><div class="k">教育主线：审美 × 人际</div></div>
+      <div class="hstat"><div class="v">2 孩</div><div class="k">米娅 · 杰哥</div></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>米娅成长规划（16岁 · 艺术生）</h2><div class="sub">2026-10-22 沟通纪要提炼</div><div class="sec-line"></div></div>
+  <div class="grid g2">
+    <div class="card quad-cell quad-core">
+      <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>主线一 · 审美攻坚（硬性学业）</h4>
+      <p>现状：执行力强，创意思维弱，目前只具备剪辑能力。<b>未来1.5年拼命提审美</b>：审美能上去、作品集通过 → 学导演；通不过 → 退而求其次学剪辑（电影工业一环，可与各专业人互动）。数学、语言（英语）是核心，集中攻破。</p>
+    </div>
+    <div class="card quad-cell quad-edge">
+      <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><circle cx="18" cy="9" r="2.5"/><path d="M16 20c0-2.5 2-4 4-4"/></svg>主线二 · 人际交往能力（软性短板）</h4>
+      <p>最大短板：缺乏与专业领域的人打交道的能力。以前对她宽容、"上不了台面"就随她去；<b>现在要有意识地锻炼她用成熟的方式社交</b>——学会做人、学会交朋友。留学三年两百万，一个朋友都交不到，性价比太低。</p>
+    </div>
+  </div>
+
+  <div class="sec"><h2>留学价值的重新定义</h2><div class="sub">学校学的东西网上都有，真正的价值在"环境与人"</div><div class="sec-line"></div></div>
+  <div class="grid g3">
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>第一价值 · 人脉圈</h3><p class="desc">与共同竞争的上下游、学长、同学、老师建立关系——他们是有野心有想法的人。在这个环境里力争上游，而不是早早摆烂。</p></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-4h6v4"/></svg>第二价值 · 环境浸染</h3><p class="desc">在更发达的环境中，浸染形形色色的活动与创造力事件——包括那座城市本身。这是课堂上得不到的滋养。</p></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h6M9 14h6"/></svg>就业不是目的</h3><p class="desc">这个时代"学完能不能就业"意义不大。真正的收获是人格的完善、视野的打开、以及"愿意终身去做的一件事"。</p></div>
+  </div>
+
+  <div class="sec"><h2>教育心法（两个孩子通用）</h2><div class="sub">找方向 · 种种子 · 避风险</div><div class="sec-line"></div></div>
+  <div class="grid g2">
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>帮孩子找到"愿意终身去做的事"</h3>
+      <p class="desc">这一代人物质丰富、没有方向和目标，容易像某些国家的年轻人一样觉得人生没有意义。要帮米娅、杰哥找到真正喜欢的方向（不是表演式的爱好），把一件事做到极致。</p></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3"/></svg>种子论 · 慢积累</h3>
+      <p class="desc">艺术创作需要灵感与社会体验的综合，不是一蹴而就。当下学的每一样东西都是种子，某一天会生发。自己当年也是在不上学后读了大量书，才有了对世界的理解。</p></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><path d="M12 8v4M12 16h.01"/></svg>未来风险预判</h3>
+      <p class="desc">未来10-20年，社会风险点与孩子们创业立足的高峰期重叠——让他们在自己专业领域深耕，避开与普通人的无谓交际。完善人格，避免太幼稚（未来面对的人和事，幼稚会很危险）。</p></div>
+    <div class="card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/></svg>原则的传承</h3>
+      <p class="desc">对人性了解越多，越发现"大多数人是饿的，只是没爆发"——把边界、敦厚、知而不care这些原则，用言传身教教给孩子，让系统成为传家宝。</p></div>
+  </div>
+
+  <div class="focus-box" style="margin-top:20px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.9 5.7L20 9l-4.6 3.9L17 19l-5-3.4L7 19l1.6-6.1L4 9l6.1-.3L12 3Z"/></svg>
+    <div>
+      <b>链接能力优先于应试 · 人生意义感塑造</b>
+      <p>教育的主线不是分数，而是：找到热爱、学会做人、敢于链接。语言与数学是地基，审美与人格是上限，人际与视野是杠杆 —— 这三样，才是孩子未来二十年真正用得上的"基本盘"。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：人生推演舱 ===== -->
+<section class="view" id="view-sim">
+  <div class="hero">
+    <h1>人生推演舱 · 二十年预演</h1>
+    <div class="hsub">把体系模型跑起来看 —— 三仓配置 × 持续子弹 × 多情景，预演 2026 → 2046</div>
+    <div class="hline"></div>
+    <div class="hstats">
+      <div class="hstat"><div class="v" style="color:#7fe0b4">三仓模型</div><div class="k">底仓65 / 卫星25 / 机动10</div></div>
+      <div class="hstat"><div class="v" style="color:#ffd9a0">持续子弹</div><div class="k">每年注入现金流</div></div>
+      <div class="hstat"><div class="v">3 情景</div><div class="k">保守 / 基准 / 进取</div></div>
+      <div class="hstat"><div class="v">非预测</div><div class="k">是思维预演</div></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>设定推演参数</h2><div class="sub">按你的体系口径填写，可随时重跑</div><div class="sec-line"></div></div>
+  <div class="watch-form">
+    <div class="row2">
+      <div class="field"><label>初始投资本金（万元）</label><input type="number" class="input" id="simCapital" value="100" min="0"></div>
+      <div class="field"><label>每年持续子弹注入（万元）</label><input type="number" class="input" id="simInject" value="10" min="0"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>12个月生活费隔离（万元）</label><input type="number" class="input" id="simLiving" value="30" min="0"></div>
+      <div class="field"><label>推演年数</label>
+        <select class="select" id="simYears">
+          <option value="10">10 年</option>
+          <option value="15">15 年</option>
+          <option value="20" selected>20 年（2026-2046）</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:6px;flex-wrap:wrap">
+      <button class="btn btn-amber" id="btnSim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 3 14h7l-1 8 11-13h-7l1-7Z"/></svg>启动推演</button>
+      <button class="btn btn-ghost" id="btnSimReset"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>恢复默认</button>
+    </div>
+    <p class="hint" style="font-size:12px;color:var(--faint);margin-top:8px">模型口径：底仓宽基年化≈7%、卫星科技≈11%、机动现金≈2%（基准情景）；保守=弹性折半，进取=弹性放大。结果用于思维预演、检验纪律后果，不代表真实收益，不构成投资建议。</p>
+  </div>
+
+  <div class="sec"><h2>推演结果 · 资产曲线</h2><div class="sub" id="simSummary">设定参数后点击"启动推演"</div><div class="sec-line"></div></div>
+  <div class="card" id="simChart" style="overflow-x:auto"></div>
+
+  <div class="sec"><h2>里程碑标注</h2><div class="sub">与行动规划路线图对齐</div><div class="sec-line"></div></div>
+  <div class="road-grid">
+    <div class="road-card"><div class="rk">2026-2031 · 稳固期</div><h4>打地基 · 系统跑通</h4><p style="font-size:12.5px;color:var(--muted)">底仓阶梯建仓、观察池成熟、原则持续沉淀。此阶段要验证：推演模型与实际曲线的偏离，就是认知盲区。</p></div>
+    <div class="road-card"><div class="rk">2031-2036 · 跃迁期</div><h4>提能力 · 认知复利</h4><p style="font-size:12.5px;color:var(--muted)">卫星仓α验证成熟，探索1-2个新可能。对照推演：α是否带来了推演外的超额。</p></div>
+    <div class="road-card"><div class="rk">2036-2041 · 绽放期</div><h4>见成果 · 复利加速</h4><p style="font-size:12.5px;color:var(--muted)">资产进入复利加速区间。此时考验的不是判断力，是纪律——是否守住了持续子弹。</p></div>
+    <div class="road-card"><div class="rk">2041-2046 · 传承期</div><h4>定格局 · 传承有序</h4><p style="font-size:12.5px;color:var(--muted)">资产保全优先于收益，把二十年知行体系传给下一代。</p></div>
+  </div>
+
+  <div class="sec"><h2>逐年推演明细</h2><div class="sub">基准情景 · 年末资产</div><div class="sec-line"></div></div>
+  <div class="tbl" style="overflow-x:auto"><table class="tbl" style="min-width:560px" id="simTable">
+    <colgroup><col style="width:14%"><col style="width:22%"><col style="width:22%"><col style="width:22%"><col style="width:20%"></colgroup>
+    <thead><tr><th>年份</th><th>年初+注入</th><th>当年收益</th><th>年末资产</th><th>对应阶段</th></tr></thead>
+    <tbody id="simTableBody"></tbody>
+  </table></div>
+
+  <div class="focus-box" style="margin-top:20px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Z"/><path d="M12 8v4M12 16h.01"/></svg>
+    <div>
+      <b>推演舱的用途与边界</b>
+      <p>它的价值不是"预测未来涨多少"，而是<b>让决策后果可视化</b>：改一个参数（年注入从5万到20万、情景从保守到进取），立刻看到二十年后差多少 —— 你就能体会到原则011"持续子弹"和"复利+时间"的分量。推演永远不等于承诺，市场不会照剧本走；它训练的是你的体系思维，不是替你下注。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：每周对照执行 ===== -->
+<section class="view" id="view-check">
+  <div class="hero">
+    <h1>每周对照执行</h1>
+    <div class="hsub">策略决定能赚多少，纪律决定不会亏光 —— 每周花 5 分钟打勾自查</div>
+    <div class="hline"></div>
+    <div class="hstats">
+      <div class="hstat"><div class="v" style="color:#7fe0b4">10 铁律</div><div class="k">投资红线</div></div>
+      <div class="hstat"><div class="v" style="color:#ffd9a0">4 心法</div><div class="k">驾驶者自查</div></div>
+      <div class="hstat"><div class="v">3 规则</div><div class="k">持续子弹</div></div>
+      <div class="hstat"><div class="v" id="checkScore">0%</div><div class="k">本周执行分</div></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>本周自查 <span id="checkWeek"></span></h2><div class="sub">勾选即保存到本地，每周自动重置 —— 打卡是仪式，仪式养成纪律</div><div class="sec-line"></div></div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12v6a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M16 8V6a4 4 0 0 0-8 0v2"/></svg>十大铁律 · 本周是否守住</h3>
+      <div id="checkIrons"></div>
+    </div>
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>四条心法 · 驾驶者自查</h3>
+      <div id="checkMinds"></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>持续子弹 · 三规则</h2><div class="sub">原则011 —— 本周的三件事做了吗</div><div class="sec-line"></div></div>
+  <div class="card" id="checkBullets"></div>
+
+  <div class="focus-box" style="margin-top:18px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="4"/></svg>
+    <div>
+      <b>打卡的意义</b>
+      <p>不是每一条都要勾满才及格 —— 10 条铁律是"红线"，任何一条破线都是大事；4 条心法是"状态"，知道就好、不内耗（原则008）。目标是：红线全守，心法在检，子弹在打。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：复盘 ===== -->
+<section class="view" id="view-review">
+  <div class="hero">
+    <h1>复盘 · 周复盘 + 月复盘</h1>
+    <div class="hsub">对照执行清单是"做了没做"，复盘是"对在哪、错在哪、下次怎么改" —— 复盘是唯一的经验复利来源</div>
+    <div class="hline"></div>
+    <div class="hstats">
+      <div class="hstat"><div class="v" style="color:#7fe0b4" id="rvWeekCount">0 篇</div><div class="k">周复盘</div></div>
+      <div class="hstat"><div class="v" style="color:#ffd9a0" id="rvMonthCount">0 篇</div><div class="k">月复盘</div></div>
+      <div class="hstat"><div class="v">周</div><div class="k">频率 · 每周日</div></div>
+      <div class="hstat"><div class="v">月</div><div class="k">频率 · 每月底</div></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>本周复盘</h2><div class="sub">周日花 15 分钟 · 诚实面对自己</div><div class="sec-line"></div></div>
+  <div class="watch-form">
+    <div class="row2">
+      <div class="field"><label>复盘日期</label><input type="date" class="input" id="rvWDate"></div>
+      <div class="field"><label>本周执行自评</label>
+        <select class="select" id="rvWGrade">
+          <option value="绿">绿 · 纪律全守，状态在线</option>
+          <option value="黄">黄 · 有波动，大体守住</option>
+          <option value="红">红 · 破线了，必须深挖</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>踩了哪个心魔</label>
+        <select class="select" id="rvWDemon">
+          <option value="无">无 · 本周没有明显心魔</option>
+          <option value="产业自豪感">产业自豪感</option>
+          <option value="技术恋物癖">技术恋物癖</option>
+          <option value="路径依赖">路径依赖</option>
+          <option value="圈子回声">圈子回声</option>
+          <option value="时间错位">时间错位</option>
+          <option value="其他">其他</option>
+        </select>
+      </div>
+      <div class="field"><label>本周最对的一个决策</label><input type="text" class="input" id="rvWBest" placeholder="如：按纪律在触发价分批加仓，没追高"></div>
+    </div>
+    <div class="field"><label>本周最需修正的一个决策</label><input type="text" class="input" id="rvWWorst" placeholder="如：看到异动没忍住看了一眼盘，浪费 2 小时"></div>
+    <div class="field"><label>本周哪条原则被验证 / 被打破</label><input type="text" class="input" id="rvWPrinciple" placeholder="如：原则011 持续子弹 —— 这周现金流注入照做，跌了没慌"></div>
+    <div class="field"><label>下周最重要的 3 件事</label><textarea class="area" id="rvWNext" style="min-height:58px" placeholder="①…… ②…… ③……"></textarea></div>
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <button class="btn btn-amber" id="btnSaveWeek"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>保存周复盘</button>
+    </div>
+  </div>
+
+  <div class="sec"><h2>本月复盘</h2><div class="sub">月底花 30 分钟 · 校准体系</div><div class="sec-line"></div></div>
+  <div class="watch-form">
+    <div class="row2">
+      <div class="field"><label>复盘月份</label><input type="month" class="input" id="rvMDate"></div>
+      <div class="field"><label>本月执行自评</label>
+        <select class="select" id="rvMGrade">
+          <option value="绿">绿 · 体系运转顺畅</option>
+          <option value="黄">黄 · 有偏离，及时修正</option>
+          <option value="红">红 · 严重偏离，下月拉回</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>资产与持续子弹检查</label><input type="text" class="input" id="rvMAsset" placeholder="如：底仓 65% 维持；子弹注入完成；12 个月生活费隔离未动"></div>
+    <div class="field"><label>原则库复盘（新增 / 验证 / 打破）</label><input type="text" class="input" id="rvMPrinciple" placeholder="如：本月亮出 1 条新原则（……），验证了原则 005 试点"></div>
+    <div class="field"><label>观察池变动</label><input type="text" class="input" id="rvMWatch" placeholder="如：新增 1 只 HBM 候选入池；剔除 1 只证伪标的"></div>
+    <div class="row2">
+      <div class="field"><label>能力圈重审</label>
+        <select class="select" id="rvMCircle">
+          <option value="无变化">无变化</option>
+          <option value="扩展">扩展（有验证，圈边缘升级）</option>
+          <option value="收缩">收缩（发现以为懂其实不懂）</option>
+        </select>
+      </div>
+      <div class="field"><label>信息源多样性自检（013）</label><input type="text" class="input" id="rvMSource" placeholder="如：本月读1篇算力过剩论+和1位非同行对话；反方论据1条已入库"></div>
+      <div class="field"><label>下月重点</label><input type="text" class="input" id="rvMNext" placeholder="如：完成观察池全部触发价表；聊一次产业×金融对话"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:6px">
+      <button class="btn btn-amber" id="btnSaveMonth"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg>保存月复盘</button>
+    </div>
+  </div>
+
+  <div class="sec"><h2>复盘历史</h2><div class="sub">按时间倒序 · 每月底回看一整月，找到模式</div><div class="sec-line"></div></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>周复盘记录</h3>
+      <div id="rvWeekList"><div class="empty">还没有周复盘。本周日，给自己 15 分钟。</div></div>
+    </div>
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>月复盘记录</h3>
+      <div id="rvMonthList"><div class="empty">还没有月复盘。月底，给自己 30 分钟。</div></div>
+    </div>
+  </div>
+
+  <div class="focus-box" style="margin-top:18px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.9 5.7L20 9l-4.6 3.9L17 19l-5-3.4L7 19l1.6-6.1L4 9l6.1-.3L12 3Z"/></svg>
+    <div>
+      <b>复盘是"经验复利"的唯一来源</b>
+      <p>市场不奖励聪明，奖励"每次都从错误里升级"的人（原则009）。周复盘抓执行，月复盘抓方向 —— 连续 12 次月复盘后回头看，你的原则库、观察池、能力圈会自动长成一个更有判断力的系统。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：11月复盘 ===== -->
+<section class="view" id="view-nov">
+  <div class="hero">
+    <h1>11月全景复盘</h1>
+    <div class="hsub">本机文件 · 线上对话 · 实盘账户 · 家庭基建 —— 把一个月摊开来看</div>
+    <div class="hline"></div>
+    <div class="hstats">
+      <div class="hstat"><div class="v">99</div><div class="k">本机11月文件</div></div>
+      <div class="hstat"><div class="v">20</div><div class="k">有记录的对话日</div></div>
+      <div class="hstat"><div class="v">7+</div><div class="k">尽调/研判交付</div></div>
+      <div class="hstat"><div class="v" style="color:#ff9b9b">−18.1%</div><div class="k">个股账户浮亏</div></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>四条主线</h2><div class="sub">11月不是一件事，是四条线同时在跑</div><div class="sec-line"></div></div>
+  <div class="grid g2">
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>金融端 · 从"看项目"到"看结构"</h3>
+      <p class="desc">11-02 山高控股00412（股权集中、日成交137万港元 → 只作观察）· 11-16 StockFi 美股代币化研判 · 11-25 HBM贸易链测算与合规 · 11-25 豪德群利深度尽调 · 11-30 RYDE4 技术审计 · 11-24 宏芯宇/微雪电子 · 11-30 云知声</p>
+      <span class="tag tag-g">结论多为"不做/只观察"</span>
+    </div>
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 3 14h7l-1 8 11-13h-7l1-7Z"/></svg>产业端 · Token工厂与算力</h3>
+      <p class="desc">11-09 算力产业链答卷（出力不出钱，不出资/不担保/不挂名）· 11-15 Token工厂全国盘面、机房vs词元工厂、DeepSeek昇腾实测 · 11-18 三场会议+合规路径（三级火箭、九步管线、三道闸门）· 11-25/26 实地走访作战卡、20城图谱 v2（盈亏线70–80%利用率）</p>
+      <span class="tag tag-o">主战场 · 但只按验收单共建</span>
+    </div>
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v20M2 12h20"/></svg>债务 · 30万清念案</h3>
+      <p class="desc">11-26 全渠道对账中心（8839笔）→ 11-27 台账11笔/已还21万/未还9万，发微信索"数对" → 11-28 对方书面确认，实转27,800，余50,198 → 11-29 全额结清，48件23MB 结案封存，保管至2031-11-29</p>
+      <span class="tag tag-g">3天闭环 · 原则014的实证</span>
+    </div>
+    <div class="card">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 21h18"/><path d="M5 21V10l7-6 7 6v11"/></svg>家庭基建 · 网络与孩子</h3>
+      <p class="desc">11-10 小米平板5体检（B站89小时、无线调试常开）· 11-14 全屋网络体检（11台海康、telnet开放、DNS污染）· 11-23 HomeKit门禁+VLAN隔离 · 11-27/28 电视答题锁真机验证</p>
+      <span class="tag tag-b">生活即资产 · 也是风控</span>
+    </div>
+  </div>
+
+  <div class="sec"><h2>并行的六条新业务线</h2><div class="sub">这是复盘里最该被看见的数字</div><div class="sec-line"></div></div>
+  <div class="focus-box" style="border-left-color:var(--r)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9 1.7 18a2 2 0 0 0 1.7 3h17.2a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+    <div>
+      <b>11月同时推进了 10 条线</b>
+      <p>小红书双号起号（11-07）· 信用卡积分供应链（11-02）· 香港合作台账（11-12）· 银核存储东南亚IDC（11-12）· 启维AI网关+USDT收款（11-20/21）· 手相站1元付费（11-21）· 数据资产化（11-17）· 闲鱼Agent（11-23）· AI儿童绘本（11-29）· 猫签矩阵（11-30）。<b>你以为自己的问题是"懂太多不敢动"（原则018），11月的证据显示：真实问题是"动得太散"（原则007）。</b>十件事都在推进，但没有一件被推到"能收钱"的闭环。</p>
+    </div>
+  </div>
+
+  <div class="sec"><h2>实盘账本 · 与体系的背离</h2><div class="sub">个股账户 · 截至 2026-11-17 收盘 · 8 个标的</div><div class="sec-line"></div></div>
+  <div class="grid g3" style="margin-bottom:14px">
+    <div class="card"><div class="lbl">账户成本</div><div class="big" style="color:var(--navy)">140.99 万</div><p class="desc" style="margin-top:4px">本金 100 万 → 实际投入超出 41%</p></div>
+    <div class="card"><div class="lbl">当前市值</div><div class="big" style="color:var(--navy)">115.45 万</div><p class="desc" style="margin-top:4px">浮亏 −25.54 万（−18.11%）</p></div>
+    <div class="card"><div class="lbl">前两大持仓</div><div class="big" style="color:var(--r)">80.4%</div><p class="desc" style="margin-top:4px">地铁设计 45.9% + 冠盛 34.5%</p></div>
+  </div>
+  <div class="tbl">
+    <table class="tbl">
+      <colgroup><col style="width:20%"><col style="width:9%"><col style="width:13%"><col style="width:11%"><col style="width:12%"><col style="width:13%"><col style="width:22%"></colgroup>
+      <thead><tr><th>标的</th><th>占比</th><th>成本</th><th>现价</th><th>浮亏</th><th>回本需涨</th><th>11月处置结论</th></tr></thead>
+      <tbody>
+        <tr><td><b>地铁设计 003013</b></td><td><span class="tag tag-r">45.9%</span></td><td>15.4693</td><td>15.17</td><td>−1.93%</td><td>+1.97%</td><td>唯一可滚仓 T 的票</td></tr>
+        <tr><td><b>冠盛股份 605088</b></td><td><span class="tag tag-r">34.5%</span></td><td>27.714</td><td>18.13</td><td>−34.58%</td><td>+52.9%</td><td>减仓换股</td></tr>
+        <tr><td><b>华达科技 603358</b></td><td>13.4%</td><td>42.5545</td><td>28.26</td><td>−33.59%</td><td>+50.6%</td><td>优先减出</td></tr>
+        <tr><td>星帅尔 002860</td><td>1.9%</td><td><b style="color:var(--g)">−26.6335</b></td><td>14.72</td><td><span class="tag tag-g">已赚6.2万</span></td><td>—</td><td>保持 · 当模板</td></tr>
+        <tr><td>技源集团 603262</td><td>1.8%</td><td>23.5084</td><td>14.64</td><td>−37.72%</td><td>+60.6%</td><td>清出</td></tr>
+        <tr><td>第一创业 002797</td><td>1.5%</td><td>6.6017</td><td>5.61</td><td>−15.02%</td><td>+17.7%</td><td>清出</td></tr>
+        <tr><td>三花智控 002050</td><td>0.9%</td><td>39.708</td><td>32.88</td><td>−17.20%</td><td>+20.8%</td><td>清出</td></tr>
+        <tr><td>科创50ETF 588080</td><td>—</td><td>1.3585</td><td>1.2530</td><td>−7.77%</td><td>+8.4%</td><td>另一账户 · 不在此列</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="focus-box" style="margin-top:14px;border-left-color:var(--r)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+    <div>
+      <b>这是全月最硬的一条结论：体系写的是"单票≤5%"，实盘做的是"两只占80%"</b>
+      <p>三只深套（冠盛−34.6%、华达−33.6%、技源−37.7%）合计亏 30.2 万，回本需涨 52.9%/50.6%/60.6% —— 这个缺口不是"补仓摊薄"能填的，摊薄只会放大风险敞口。11月已经试出唯一可行解：<b>底仓滚动 T（股数不变、用已兑现差价冲减净投入）</b>。星帅尔就是跑通了的样板：负成本、本金全收回还倒赚。11-20 月末口径：市值 104.4 万、浮亏 −21.50%。</p>
+    </div>
+  </div>
+
+  <div class="sec"><h2>11月教给我的六件事</h2><div class="sub">每条都对得上一条原则 —— 这就是"经验复利"</div><div class="sec-line"></div></div>
+  <div class="grid g2">
+    <div class="card"><h3 style="color:var(--g)">① 尽调的价值是"筛掉"，不是"找到"</h3><p class="desc">7份尽调，结论几乎全是"不做/只观察"：山高流动性枯竭、AKE合约无后门但项目高危、RYDE4"收40万出70万"只有站点文案（链上单笔最大7,975U）。<b>尽调的产出不是机会，是排除法。</b>→ 原则015破茧的反面：先学会说不。</p><span class="tag tag-g">对应 006 红线</span></div>
+    <div class="card"><h3 style="color:var(--g)">② "出力不出钱"已成本能</h3><p class="desc">11-09 算力合作当场定下三条：不出资、不担保、不挂名；Token只做机房共建、按验收单结算。<b>这不是纸上原则，是已经落地的动作。</b>→ 原则004轻资产真的长在身上了。</p><span class="tag tag-g">对应 004 轻资产</span></div>
+    <div class="card"><h3 style="color:var(--g)">③ 30万案证明"钱在我手"可执行</h3><p class="desc">从对账、发函、书面确认、分期到全额收回、结案封存，3天闭环，48件23MB留档至2031年。<b>这套动作应该固化成本 SOP：台账→书面确认→分期→结案封存。</b></p><span class="tag tag-g">对应 014 钱在我手</span></div>
+    <div class="card"><h3 style="color:var(--r)">④ 实盘与体系严重背离</h3><p class="desc">原则写"单票≤5%"，实盘两只占80.4%；本金100万，账户成本140.99万。<b>体系不是写来看的，是要拿来对照的</b>——这也解释了为什么"周对照"必须每周做，而不是想起来才做。</p><span class="tag tag-r">对应 006 + 每周对照</span></div>
+    <div class="card"><h3 style="color:var(--o)">⑤ 真实问题不是"不敢动"，是"动得太散"</h3><p class="desc">10条业务线同时推进，没有一条推到收钱闭环。<b>"懂太多所以不动"这个自我诊断，可能是个舒服的借口</b>。真实病灶是精力分散，违反了"同一时间只聚焦1件大事+1个保底业务"。</p><span class="tag tag-o">对应 007 聚焦 + 018 风险定价</span></div>
+    <div class="card"><h3 style="color:var(--b)">⑥ 星帅尔是唯一的成功样板</h3><p class="desc">负成本、本金全部收回还倒赚6.2万。<b>它证明"底仓滚动T"这条路在你身上是可行的</b>，不是理论。接下来要做的不是发明新方法，是把这一个方法在更多票上复制。</p><span class="tag tag-b">对应 005 试点 → 复制</span></div>
+  </div>
+
+  <div class="sec"><h2>11月留下的缺口</h2><div class="sub">不列出来，就会变成12月的隐性成本</div><div class="sec-line"></div></div>
+  <div class="grid g2">
+    <div class="card"><h3>账务与凭证</h3><p class="desc">· 30万出账凭证未补<br>· 清念案"识人负面清单六条"未落文件<br>· 建行流水待补、人情往来账待建</p></div>
+    <div class="card"><h3>仓位与纪律</h3><p class="desc">· 地铁45.9%、冠盛34.5% 超配待处置<br>· 三只深套回本缺口50%+，需决策减仓还是滚T<br>· 账户成本140.99万 &gt; 本金100万，需明确资金来源口径</p></div>
+    <div class="card"><h3>产业端未闭环</h3><p class="desc">· HBM份额与牌照待对齐、合规路径待确认<br>· Token上游重资产、技术方业绩、IP归属待核<br>· 国数资源只到"要原件定层级"，未落地</p></div>
+    <div class="card"><h3>家庭与安全</h3><p class="desc">· 光猫桥接待电信超管、仍双NAT<br>· 弱口令/MQTT/NVR/VLAN 均待授权<br>· 电视答题锁冷启动未验收、PIN仍为1234</p></div>
+  </div>
+
+  <div class="focus-box" style="margin-top:18px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v6M12 16v6M2 12h6M16 12h6"/><circle cx="12" cy="12" r="4"/></svg>
+    <div>
+      <b>12月只做三件事</b>
+      <p>① 把仓位拉回体系：地铁/冠盛降到合规比例，先解决"两只决定全部涨跌"的结构问题；② 十选一：从十条业务线里挑一条推到"能收钱"的闭环，其余进等待清单；③ 把 30万案的动作固化成《追债SOP》与《识人负面清单》，让这次的经验不只留在记忆里。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 视图：人脉地图 ===== -->
+<section class="view" id="view-network">
+  <div class="hero">
+    <h1>人脉地图 · ABC 分层</h1>
+    <div class="hsub">A类不共钱 · B类当合作方 · C类客气而远 —— 先分层，再决定怎么打交道</div>
+    <div class="hline"></div>
+    <div class="hstats">
+      <div class="hstat"><div class="v" id="nwA">0</div><div class="k">A类 · 同等认知</div></div>
+      <div class="hstat"><div class="v" id="nwB">0</div><div class="k">B类 · 可合作</div></div>
+      <div class="hstat"><div class="v" id="nwC">0</div><div class="k">C类 · 保持距离</div></div>
+      <div class="hstat"><div class="v" id="nwU">0</div><div class="k">向上 · 同类</div></div>
+    </div>
+  </div>
+
+  <div class="sec"><h2>分层规则</h2><div class="sub">这张表决定你对每个人的"默认动作"</div><div class="sec-line"></div></div>
+  <div class="tbl">
+    <table class="tbl">
+      <colgroup><col style="width:12%"><col style="width:22%"><col style="width:34%"><col style="width:32%"></colgroup>
+      <thead><tr><th>类别</th><th>关系定位</th><th>经营方式</th><th>红线</th></tr></thead>
+      <tbody>
+        <tr><td><b>A 类</b></td><td>同等认知、同一 level</td><td>交换信息与机会；可以互相给张票</td><td><b>不共钱、不共输赢</b>——共钱会把信息关系变利益关系，破裂后信息也断</td></tr>
+        <tr><td><b>B 类</b></td><td>不如你的人</td><td>当"合作方"，给清楚的价格与验收标准</td><td>别把讨好当忠诚——他讨好的是你的资源，不是你</td></tr>
+        <tr><td><b>C 类</b></td><td>永远不会有交集</td><td>客客气气，但避免深度往来</td><td>不要触发他的"条件"——破坏力强，条件一变就不正常</td></tr>
+        <tr><td><b>向上</b></td><td>十亿百亿级的同类</td><td>平等交流，不必仰视</td><td>认知差不大；信息平权时代，不必把对方当神</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec"><h2>我的人脉台账</h2><div class="sub">新增一条 → 先定类别，再定默认动作</div><div class="sec-line"></div></div>
+  <div class="watch-form">
+    <div class="row2">
+      <div class="field"><label>姓名 / 称呼</label><input type="text" class="input" id="nwName" placeholder="如：老崔"></div>
+      <div class="field"><label>类别</label>
+        <select class="select" id="nwCat">
+          <option value="A">A · 同等认知（交换信息，不共钱）</option>
+          <option value="B">B · 可合作（交易关系，给价格）</option>
+          <option value="C">C · 保持距离（客气，避免深度）</option>
+          <option value="U">向上 · 同类（平等交流）</option>
+        </select>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="field"><label>他的价值 / 风险点</label><input type="text" class="input" id="nwNote" placeholder="如：给过两条真实产业信息；但会拉人垫资"></div>
+      <div class="field"><label>我的默认动作</label><input type="text" class="input" id="nwAct" placeholder="如：只换信息不共项目；饭局可去，钱不经手"></div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:6px"><button class="btn btn-amber" id="btnAddNw">加入地图</button></div>
+  </div>
+  <div id="nwList"></div>
+
+  <div class="focus-box" style="margin-top:18px">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l1.9 5.7L20 9l-4.6 3.9L17 19l-5-3.4L7 19l1.6-6.1L4 9l6.1-.3L12 3Z"/></svg>
+    <div>
+      <b>这张表的用法：不是给人打分，是给自己定"默认动作"</b>
+      <p>见到 A 类，默认是"交换信息和判断，不谈钱"；见到 B 类，默认是"先报价、再验收，按项目结算"；见到 C 类，默认是"客气、短、不承诺"。默认动作定好了，现场就不用靠情绪和面子做决定 —— 这是把"菩萨心肠+金刚手段"（016）落到日常的办法。</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<div class="toast" id="toast"></div>
+
+<!-- JS由后续批次填充 -->
+<script>
+(function(){
+'use strict';
+
+/* ===== 内置数据：七原则 ===== */
+var PRINCIPLES = [
+  {no:'001', name:'通票原则', tag:'后视镜', src:'2026-10-06 · 景区带娃', essence:'沉没成本不参与决策',
+   orig:'景区通票大多数人买了以后会把票内项目全部玩完，底层思维是不肯吃亏。实际上每个项目长时间排队更浪费自己的时间与生命，不如放弃执着去享受其他美好。',
+   map:[{k:'投资',v:'卖股票不看成本价，只看"现价vs内在价值"；止损是买回机会成本'},{k:'商业',v:'不因"已经投入很多"就继续输血，该砍就砍'},{k:'人生',v:'"来都来了""都学这么久了"是沉没成本的代言人，先戒掉'}],
+   rules:['卖出只认"逻辑/价值/止损位"，"等回本"作废','加仓只允许"根基牢固+逻辑未变"，逻辑证伪无条件离场','每周做机会成本检查']},
+  {no:'002', name:'敦厚原则', tag:'发动机', src:'2026-10-06 · 合作感悟', essence:'正和博弈，留人三分利',
+   orig:'很多聪明人和别人合作时拼命算计双方利益，让伙伴少赚自己多赚，最终反目或没有下次；敦厚的人让伙伴和自己都多赚，实现双赢与持久。',
+   map:[{k:'投资',v:'与市场做朋友、赚正和钱；选"厚道"公司（五维·信任论）'},{k:'商业',v:'与客户/伙伴让利换复购与口碑，信任就是核心资产'},{k:'人生',v:'在家庭、圈子里做"敦厚人"，宁可少算一分换长久信任'}],
+   rules:['到目标分批落袋，把最后10-20%让给市场','单笔决策追求"可重复"而非完美，留出错余','选公司先问"它厚道吗"，管理层割股东一票否决']},
+  {no:'003', name:'边界谨言', tag:'安全带', src:'2026-10-08 · 生活感悟', essence:'窥私者不善，自负者失真',
+   orig:'任何窥探你隐私的人都是不怀好意的。太自信（自负）的人，会把臆想的东西当成事实来说出来。善于琢磨别人、拿捏人性的人，都有以上共同特点。敬而远之，保持距离，少说话。',
+   map:[{k:'投资',v:'把"预测"说成"确定"的人是自负者的变体——信任论降分；不打听内幕、不透露持仓'},{k:'商业',v:'尽调/合作识人：把预期当既成事实的，合作前先打问号'},{k:'人生',v:'对拿捏人性者敬而远之、少说话——边界就是保护'}],
+   rules:['投资信息边界：不打听内幕、不透持仓、只谈框架不谈代码','把预期当事实的人信任分自动下调，找到可验证证据才信','社交遇"打听隐私+琢磨人性"者，礼貌疏远']},
+  {no:'004', name:'轻资产', tag:'油箱', src:'2026-10-13~18 · 团队沟通', essence:'能不掏钱就不掏钱',
+   orig:'大环境不好，能不投就不投。我们的核心优势不是钱，是资源+能力+人脉。我们是"资源整合者"，不是"资金投入者"。不掏一分钱，用信息差和整合能力赚钱。',
+   map:[{k:'投资',v:'机动仓10%平时不动、不杠杆、不满仓——现金也是仓位（期权价值）'},{k:'商业',v:'居间/背靠背/委托处置，全部零投入模式——坚决不碰重资产（芜湖17亿教训）'},{k:'人生',v:'第二阶段先稳固基础盘，不拿基本盘冒险'}],
+   rules:['任何投入先问"亏了会不会伤及基本盘"——会就不做','能用资源/信息/人脉换的收益，不用现金换','市场里"等待"是仓位，空仓保留选择权']},
+  {no:'005', name:'试点原则', tag:'转向', src:'2026-10-13~18 · 徐州试点', essence:'先小规模验证，跑通再复制',
+   orig:'先小批量验证，给公证处画足够大的饼；跑通一个再复制。10个案件试点 → 复盘 → 判断模式是否成立 → 再扩大（10个→100-500个）。',
+   map:[{k:'投资',v:'与直觉工程化四步法同构——强假设+中证据先半仓试错（≤5%）；观察池等验证'},{k:'商业',v:'徐州10案→全国复制；台州公证中心→杭州，先试点再放大已是本能'},{k:'人生',v:'新可能（挑战新领域）先小步试水，别一上来all-in'}],
+   rules:['任何新假设先设"试点"（最小金额+明确验收标准）','试点不达标不放大，复盘原因不加码','试点达标才放大，且放大也分批']},
+  {no:'006', name:'红线原则', tag:'刹车', src:'2026-10-13~18 · 风险分析', essence:'先划出"碰了会死"的线，再谈赚钱',
+   orig:'最高危：侵犯公民个人信息罪（3-7年）；软暴力催收入刑；资产包来源不合法；买包资金打水漂。规避：只做委托处置不买断、背靠背不垫资、只走官方渠道、所有通话录音留存。',
+   map:[{k:'投资',v:'不借钱不加杠杆、不做看不懂的、不碰衍生品——第六课十大铁律就是红线清单'},{k:'商业',v:'只做委托处置不买断、背靠背不垫资——把"亏本金""进监狱"从结构上排除'},{k:'人生',v:'不赌上基本盘、不越过法律与道德底线'}],
+   rules:['每个项目/标的开工前先写"红线清单"（法律/本金/声誉三条线）','发现越线动作（哪怕赚钱）立即停，不商量','投资里把十大铁律当红线，每年重读一次']},
+  {no:'007', name:'聚焦原则', tag:'方向盘', src:'2026-10-13~18 · 精力与家庭', essence:'不要什么钱都赚，基本盘第一',
+   orig:'摊子铺太大，老胡精力跟不上，科技分包的保底业务也荒废了，家里也顾不上。不要什么钱都赚，聚焦在公证催收这一件事上跑通了再说。孩子12-18岁是黄金陪伴期，生活基础面不能动。',
+   map:[{k:'投资',v:'每年只做1-2次重大决策；能力圈内出手；底仓不动摇'},{k:'商业',v:'聚焦公证催收跑通→再复制；科技分包保底现金流不能丢'},{k:'人生',v:'孩子12-18岁黄金陪伴期——精力分配上家庭优先'}],
+   rules:['同一时间只聚焦1件大事+1个保底业务，新增机会先入"等待清单"','基本盘（家庭/健康/主业现金流）的预算和精力永不挪用','新机会没通过观察池验证前，不动用底仓资金']},
+  {no:'008', name:'知而不care', tag:'心法', src:'2026-10-22 · 人性思考交流', essence:'窥破阴暗后，最强的力量是"我知道，但我不care"',
+   orig:'当我窥破了黑暗的那个点的时候，内心升起的是防御和防备，是对人性的一种失望和提防。但这还不是最强的力量。最强的力量是：我已经知道这个点了，但是我不care这个点。我知道你在窥探我、想利用我、想榨取价值，我理解这只是正常人性的一种表达。我把我对你的厌恶感和防御，转化成一种正向的力量——正面迎战、正面迎接、正面转化你。',
+   map:[{k:'投资',v:'知道市场的博弈与陷阱，但不被扰动——专注自己的体系与纪律'},{k:'商业',v:'看清对方的算计与人性，但不被激怒——正面转化关系，用信息差做事'},{k:'人生',v:'不因窥破黑暗而失望或提防所有人，把力量转回正面'}],
+   rules:['发现阴暗面后，先标注"我知道"，再问"它影响我的目标吗"——不影响就不care','不把防御情绪带进决策，情绪只做信号、不做理由','把厌恶感转化为行动力，用"正面转化"代替"负面提防"']},
+  {no:'009', name:'聪明≠赚钱', tag:'认知', src:'2026-10-22 · 教育与人际交流', essence:'聪明只是认知，赚钱是认知+执行力的转化',
+   orig:'聪明和赚钱是两件事。聪明只是代表你对一个事情能够认知到，但不代表你能够把你认知的东西转化成赚钱的工具。愿意做事、愿意吃亏、愿意失败的人，总归能赚到钱。太聪明的人合作时总在算别人口袋里的钱，反而不被信任、失去信息。',
+   map:[{k:'投资',v:'研究聪明≠交易赚钱——认知必须通过体系（五维+纪律）转成动作，否则只是"想得明白"'},{k:'商业',v:'不算计伙伴口袋里的钱，让利换信任与信息；看起来不太聪明的人反而获取更多真实信息'},{k:'人生',v:'教育孩子：执行力、审美、做人 比 聪明更重要；肯吃亏、肯失败'}],
+   rules:['判断一个机会只看"认知→变现"的转化路径是否完整，缺执行环节就不算机会','合作中不算计对方收益，把"让对方赚到"写进合作前提','对孩子，优先培养执行力与审美，不夸"聪明"']},
+  {no:'010', name:'边界反击', tag:'边界', src:'2026-10-22 · 人际边界思考', essence:'对方先打破边界与情谊时，你不再欠他真诚',
+   orig:'当对方先打破边界、没有尊重到我们的情感时，我就不需要因为"我可能会让对方尴尬"而不好意思。战役是他发起的，他既然已经做了不纯粹的事情来打破友谊，我也不会再用同样的真诚去对待对方。',
+   map:[{k:'投资',v:'市场/公司先失信（财务造假、不诚信）时，不恋战——信任一旦破裂，无须再给机会'},{k:'商业',v:'合作方先越界（窥探隐私、榨取价值）时，不解释、不硬刚——只降级处理、拉开距离'},{k:'人生',v:'应对窥探与算计：不回应、左顾右盼、断片跳话题，保持边界'}],
+   rules:['对方先越界时，取消"礼貌义务"——不必照顾越界者的体面','应对窥探：不回应、转移话题、假装没听见，不透露真实信息','关系降级制——越界一次降一级，真诚只给值得的人']},
+  {no:'011', name:'持续子弹', tag:'油箱', src:'2026-10-22 · 投资学习视频', essence:'存量看家，增量续命——持续现金流系统',
+   orig:'散户靠"存量"炒股：钱一次投进去，下跌时只剩割肉或挪用生活费两个错误选项。巴菲特靠伯克希尔持续现金流低位扫货；私募低位守不住是因为赎回压力逼它割肉。有持续子弹的人越跌越开心，没有的人越跌越绝望——差的不是信息，是现金流结构。',
+   map:[{k:'投资',v:'机动仓10%=存量子弹，持续现金流=增量子弹；下跌时分批加仓底仓宽基ETF，永不被迫割肉'},{k:'商业',v:'主业（科技分包保底现金流）就是最大"持续子弹"——同时保障生活与投资弹药，呼应007基本盘第一'},{k:'人生',v:'赚钱能力和健康身体是终极持续子弹；多账户独立止盈，让每个账户都有独立子弹规划'}],
+   rules:['每月从主业现金流固定划拨一笔"子弹"入投资账户，雷打不动——下跌时自动变加仓弹药','预留12个月生活费作"防割肉资金"，与股市资金严格隔离','子弹优先打底仓宽基ETF（阶梯式分批），不到极端低估不动机动仓']},
+  {no:'012', name:'信息场原则', tag:'雷达', src:'2026-10-24 · 对话思考', essence:'信息在放松处流动，认知在解决问题中变宽——警惕信息茧房',
+   orig:'阿里像一个"理想国"把员工圈在小世界里，高知但视野窄；独立开包子铺的老板要面对各种真实问题，看东西的角度反而比高薪打工仔更广。古代客栈、酒楼、青楼是信息交换中心——人在开心放松时愿意分享隐私；今天的KTV、足疗、美容院不赚钱也开着，因为它们值钱的是"信息场"而非生意。但也要警惕：你关注什么，就被喂什么——信息茧房会让你把自己的判断当成全部事实。',
+   map:[{k:'投资',v:'研究主动找"另一面"——像问ChatGPT那样追问反方观点；重要情报来自放松场合的真实交流，不来自研报场面话'},{k:'商业',v:'评估场所/项目先看"信息节点价值"（KTV不赚钱也开，为的是信息和资源）；人脉不是名片，是你能进入的信息场'},{k:'人生',v:'认知宽度来自真实解决问题，不来自职位与圈子；定期自检信息源是否单一、是否只想看自己想看的'}],
+   rules:['每个重要判断，主动问一句"另一面是什么"，并记录反方证据','获取真实信息去"人放松的地方"（饭局/私下交流），正式场合只听场面话','每月检查信息源：是否有意识摄入与自己观点相反的内容']},
+  {no:'013', name:'破茧原则', tag:'后视镜', src:'2026-10-24 · 信息茧房体检', essence:'同质信息强化判断，异质信息校准判断——主动找另一面是长期功课',
+   orig:'体检发现：科技圈20年+高端社交圈+AI语料+尽调报告，四条信息管道通向同一批人，同质输入占比约80%，互为回声。专家直觉在二级市场经常失灵——产业看对≠股价涨对；第六感只被"预测对"的记忆强化，错的被遗忘。破茧四步：预测台账、反方强制摄入、跨层信息源、AI反方提问。',
+   map:[{k:'投资',v:'每次判断写进预测台账（判断+理由+日期），季度对账命中率；决策前先读反方论据再决定'},{k:'商业',v:'尽调报告强制看"另一种可能"；刻意接触失败案例与反对者，不只听成功故事'},{k:'人生',v:'每月一次跨层对话（非同行/一线/下沉）；把"找另一面"从感悟变成日程'}],
+   rules:['每个重要判断写入预测台账，季度回看命中率，校准第六感','每月主动摄入1条反方高质量论据（如算力过剩论/ETF无效论），写3行反驳或认输','AI提问固定开场白："先给最有力的5个反对理由，再给支持理由"','信息场谈资只当线索不当结论——靠结构数据定案；产业看对≠股价涨对，好公司≠好股票','破茧必须制度化进每周复盘，不靠自觉——"以为破了茧"本身就是新茧房']},
+  {no:'014', name:'钱在我手', tag:'保险柜', src:'2026-12-02 · 内部战略对话 + 11月清念案', essence:'钱可以交出去，但必须能拿回来——可监控、可撤回、有法律抓手',
+   orig:'老崔两条硬原则：钱必须在自己手里，少赚点不要紧；看不清从哪个环节能清晰拿钱的事，宁愿不做。王林波那件事利润可观，但那是"挂在墙上的饼"，不是手边的窝窝头。阿潘的模式是：有一个会所当平台，攒各种人——你出本金、你出资源、你出力，他自己不出钱。拿着钱放在别人手里去干不确定的事，一定不能做。11月清念30万是正面实证：台账→书面确认→分期→3天全额收回→结案封存。',
+   map:[{k:'投资',v:'钱只在能看见、能控制、能撤回的账户里；不做看不懂资金路径的产品，不做盲投LP、不代持、不互保'},{k:'商业',v:'出力不出钱已是本能（11-09算力合作明确不出资、不担保、不挂名）；只做机房共建按验收单结算'},{k:'人生',v:'借钱出去=把主动权交出去；必须留书面凭证与还款计划，否则宁可一开始不借'}],
+   rules:['任何让钱离开自己账户的结构，先答三问：能不能随时看到？能不能单方面撤回？出事有没有法律抓手？三问缺一，不做','判断只过两条标准：钱在谁手里 + 亏了会不会影响基本盘。两条都过才叫"可以做"','追债原则：能追就夺命连环追，追不回就相忘于江湖；台账→书面确认→分期→结案封存四步走','注意张力：钱可以交给别人，但必须在可监控、可撤回、有法律保障的框架内——区别不在"给不给"，在"给了能不能拿回来"']},
+  {no:'015', name:'人脉ABC', tag:'分层', src:'2026-12-02 · 内部战略对话', essence:'A类不共钱 · B类当合作方 · C类客气而远 · 向上不仰视',
+   orig:'A类：同等认知、同一level。交流时他会分享某个信息、某个机会，但不要产生太强的利益链——难免有分歧、有防备心。可以探讨、可以互相给张票，但钱不要堆一块、不共输赢。B类：不如你的人，一定会讨好你，为了讨好会使出浑身解数——可用，但他讨好的不是你，是你的资源。C类：永远不会有交集的人，客客气气但避免，破坏力很强——他此刻过得好就没毛病，万一有个条件触发，可能就不正常了。',
+   map:[{k:'投资',v:'A类只换观点不共仓：不合伙开仓、不代持、不互保——共钱会把信息关系变成利益关系，破裂后信息也断'},{k:'商业',v:'B类用交易关系替代恩惠关系：给清楚的价格与验收标准；恩惠模糊、靠人情，最终积累怨恨'},{k:'人生',v:'精力优先给A类深聊；C类只走合同、客气而有距离，不给人情留尾巴'}],
+   rules:['画一张ABC表：A类不超过20人（只交换信息）· B类按项目结算 · C类合同化 · 向上平等交流','与A类永不共钱、不共输赢——这条比"怕分歧"更硬的理由是：共钱毁信息','B类给"清楚的价格+验收标准"，不给模糊恩惠；把讨好当信号，不当忠诚']},
+  {no:'016', name:'菩萨心肠·金刚手段', tag:'双面', src:'2026-12-02 · 内部战略对话', essence:'对人可以好，事情必须按规则办——手段是规则与法律，不是欺骗与压榨',
+   orig:'你没有金刚的手段，就不要滥用你的菩萨心肠。只要菩萨心肠、没有金刚手段，你不吃亏谁吃亏？资本上没有人情味的，我们这点就是心太软了，是不对的。我们往往是到最后好好好，付出了时间精力，啥也没得到。',
+   map:[{k:'投资',v:'对公司可以长期主义；对不符合条件的标的坚决止损，不因"可惜"而留'},{k:'商业',v:'谈的时候厚道，签的时候把违约、退出、争议解决条款写死——条款不写清就是没谈完'},{k:'人生',v:'对人好是修养，把事情按规则办是能力；两者不冲突，缺一个就吃亏'}],
+   rules:['每份合作先谈情谊、后落条款；没有条款的"说好了"等于没说','记录每一次心软的代价，月底复盘"这次心软损失多少"——让心软可计量','守住边界：金刚手段只用于保护自己，不用于占别人便宜；越界即停','正确读法：资本没有人情味=感情不能替代条款，不是"对人可以狠"']},
+  {no:'017', name:'状态人性观', tag:'条件', src:'2026-12-02 · 内部战略对话', essence:'没有绝对好人坏人，人是在不同状态下有不同思考方式——风控看条件，不看人品',
+   orig:'胡德安、杜华按平时的判断都是"非常好的人"，但最终还不上钱的时候，就想耍赖。怎么样单纯地说一个好人坏人？没法说。没有单独的好人坏人。人是在不同的状态下，是不同的思考方式。',
+   map:[{k:'投资',v:'不看管理层"人设"，看激励结构与约束条件：股权、对赌、监管、现金流压力'},{k:'商业',v:'尽调要看"他在什么条件下会违约"，把最坏条件写进合同，而不是评价他人品'},{k:'人生',v:'不因一次行为给人定性，也不因多年交情放松条款——两件事都要做'}],
+   rules:['任何"这人不错所以放心"的念头，立刻转成一句："什么条件下他会变成另一个人？"','合作前写"变坏条件清单"：缺钱、被催、有更大诱惑、失去监督、家人施压','对已发生的事只记事实与凭证，不给人贴永久标签；但条款该留的必须留']},
+  {no:'018', name:'风险定价', tag:'折价', src:'2026-12-02 · 内部战略对话 + 11月实盘', essence:'风险不是否决的理由，是定价的输入——懂太多要从劣势变成优势',
+   orig:'在科技领域产业端认知非常高，但因为考虑得太多，就很难迈出那一步——每一个东西做到最后，发现都会有一个风险点在里边，在自己产业里面被封住了。这是专业深度带来的副作用：懂得越多，看到的风险越多，越不敢动；而真正敢动的人往往是因为不懂。',
+   map:[{k:'投资',v:'每个风险点标"发生概率×影响幅度"，算出风险折价，用折价后的期望值决策，而不是"有风险就不做"'},{k:'商业',v:'把风险清单变成报价单的一部分：风险高的项目不是不做，是要更高的对价或更小的敞口'},{k:'人生',v:'新可能先小仓位试（005试点），用结果校准，而不是用想象否决'}],
+   rules:['写风险三列：风险点 / 发生概率(高/中/低) / 影响(伤基本盘/伤利润/伤心情)——只有第一类才一票否决','用"风险折价后期望值"替代"有风险就不做"：期望值 = 收益 × 成功概率 − 损失 × 失败概率','警惕反面：定价不是给冲动找理由——折价后仍不划算就不做，这条不能松']}
+];
+
+/* ===== 本地存储 ===== */
+var LS_KEY = 'zhixing20_v2';
+var SEED_JOURNAL = [
+  {date:'2026-10-22', title:'人性思考 · 最强的力量是"知而不care"', principle:'008',
+   orig:'当我窥破了黑暗的那个点的时候，内心升起的是防御和防备，是对人性的一种失望和提防。但这不是最强的力量。最强的力量是：我已经知道这个点了，但是我不care这个点。',
+   s1:'防御是对阴暗的最低级反应；接纳并转化是更高阶的力量', s2:'知道而不被扰动，才是真正的强大',
+   s3a:'知道市场的博弈与陷阱，但不被扰动——专注自己的体系与纪律', s3b:'看清对方的算计与人性，但不被激怒——正面转化关系', s3c:'不因窥破黑暗而失望或提防所有人，把力量转回正面',
+   s4:'规则A：先标注"我知道"再问"它影响我的目标吗"；规则B：不把防御情绪带进决策；规则C：把厌恶感转化为行动力'},
+  {date:'2026-10-22', title:'米娅规划 · 聪明和赚钱是两件事', principle:'009',
+   orig:'聪明和赚钱是两件事。聪明只是代表你对一个事情能够认知到，但不代表你能够把你认知的东西转化成赚钱的工具。愿意做事、愿意吃亏、愿意失败的人，总归能赚到钱。',
+   s1:'认知 ≠ 变现，中间隔着执行力和格局', s2:'聪明是认知能力，赚钱是把认知转化成工具的执行力',
+   s3a:'研究聪明≠交易赚钱——认知必须通过体系（五维+纪律）转成动作', s3b:'不算计伙伴口袋里的钱，让利换信任与信息', s3c:'教育孩子：执行力、审美、做人 比 聪明更重要',
+   s4:'规则A：判断机会只看"认知→变现"转化路径是否完整；规则B：把"让对方赚到"写进合作前提；规则C：对孩子优先培养执行力与审美'},
+  {date:'2026-10-22', title:'米娅规划 · 先破界者，无需再真诚', principle:'010',
+   orig:'当对方先打破边界、没有尊重到我们的情感时，我就不需要因为"我可能会让对方尴尬"而不好意思。战役是他发起的，我也不会再用同样的真诚去对待对方。',
+   s1:'边界被打破后，"礼貌义务"同时解除', s2:'真诚只给值得的人；越界者不配再享受同等的真诚',
+   s3a:'市场/公司先失信时不恋战——信任一旦破裂无须再给机会', s3b:'合作方先越界时不解释、不硬刚——降级处理、拉开距离', s3c:'应对窥探与算计：不回应、左顾右盼、断片跳话题',
+   s4:'规则A：对方先越界时取消"礼貌义务"；规则B：应对窥探不回应、转移话题、不透露真实信息；规则C：关系降级制——越界一次降一级'},
+  {date:'2026-10-22', title:'投资学习 · 建立"持续子弹"系统', principle:'011',
+   orig:'散户靠存量炒股：下跌时只剩割肉或挪用生活费两个错误选项。巴菲特靠持续现金流低位扫货；私募守不住是因为赎回压力逼它割肉。有持续子弹的人越跌越开心，没有的人越跌越绝望。',
+   s1:'长期投资的护城河不是判断力，是熬过低谷的能力', s2:'存量看家，增量续命——差的不是信息，是现金流结构',
+   s3a:'机动仓10%=存量子弹，持续现金流=增量子弹，下跌时自动变加仓弹药', s3b:'主业现金流就是最大子弹来源，呼应007基本盘第一', s3c:'预留12个月生活费作防割肉资金，永不被迫从股市取钱',
+   s4:'规则A：每月固定划拨子弹入投资账户雷打不动；规则B：12个月生活费严格隔离；规则C：子弹优先打底仓宽基ETF阶梯分批'},
+  {date:'2026-10-24', title:'信息场与信息茧房 · 对话思考', principle:'012',
+   orig:'阿里像一个"理想国"把员工圈在小世界里，高知但视野窄；独立开包子铺的老板要面对各种真实问题，看东西的角度反而比高薪打工仔更广。古代客栈、酒楼、青楼是信息交换中心——人在开心放松时愿意分享隐私；今天的KTV、足疗、美容院不赚钱也开着，因为它们值钱的是"信息场"而非生意。但也要警惕：你关注什么，就被喂什么——信息茧房会让你把自己的判断当成全部事实。',
+   s1:'认知宽度来自真实解决问题，不来自职位高低与圈子大小', s2:'信息在放松处流动，场所的价值在信息节点；人容易活在自己关注出来的茧房里',
+   s3a:'研究主动找"另一面"（ChatGPT式追问），警惕豆包式"你永远是对的"；重要情报来自放松场合的真实交流', s3b:'评估场所/项目先看"信息节点价值"——KTV不赚钱也开，图的是信息和资源', s3c:'认知宽度来自真实解决问题；定期自检信息源是否单一、只想看想看的',
+   s4:'规则A：每个重要判断主动问"另一面是什么"并记录反方证据；规则B：获取真实信息去放松场（饭局/私下交流），正式场合只听场面话；规则C：每月检查信息源，主动摄入相反观点'},
+  {date:'2026-10-24', title:'信息茧房体检 · 破茧四步', principle:'013',
+   orig:'自我体检发现：科技圈20年+高端社交圈+AI语料+尽调报告，四条管道通向同一批人，同质输入约80%互为回声。专家直觉在二级市场常失灵——产业看对≠股价涨对；第六感只被"预测对"强化。破茧四步：预测台账、反方强制摄入、跨层信息源、AI反方提问。',
+   s1:'同质信息强化判断，异质信息校准判断', s2:'茧房不在圈子高低，在圈子同质——你关注什么就被喂什么',
+   s3a:'每个判断写预测台账季度对账，让第六感被数据校准', s3b:'尽调强制看"另一种可能"，刻意接触失败案例', s3c:'每月一次跨层对话；AI固定先要5个反对理由',
+   s4:'规则A：判断入预测台账，季度回看命中率；规则B：每月摄入1条反方论据写3行反驳或认输；规则C：AI提问先要反方再要支持'},
+  {date:'2026-11-29', title:'清念30万 · 从追债到结案', principle:'014',
+   orig:'30万本金出借，对方从拖延到沉默。动作是：建台账（11笔、已还21万、未还9万）→ 以"审计需结果确认"要数对 → 书面确认账目 → 当日实转27,800 → 余50,198 → 全额结清、结案封存48件23MB、保管至2031-11-29。缺口：30万出账凭证未补、识人负面清单未落文件。',
+   s1:'借出去的是钱，交出去的是主动权', s2:'能追就夺命连环追，追不回就相忘于江湖——但追要有台账，不能靠记忆',
+   s3a:'钱只在能看见、能控制、能撤回的账户里；不做看不懂资金路径的产品', s3b:'借钱必留书面凭证与还款计划；宁可一开始不借，也不借成糊涂账', s3c:'结案要封存：事实、凭证、沟通记录分开归档，不靠情绪记忆',
+   s4:'规则A：台账→书面确认→分期→结案封存四步走；规则B：追债留痕（微信/回单/EMS）；规则C：每次借钱前先问"亏了会不会影响基本盘"'},
+  {date:'2026-12-02', title:'内部战略对话 · 金融思维与人脉分层', principle:'015',
+   orig:'做金融要有金融思维，不能被产业惯性拉回舒适区；只接触产业链等于没学到金融。钱必须在自己手里，少赚点不要紧；看不清从哪个环节清晰拿钱的，宁愿不做。行为模式要改：对外菩萨心肠，做事金刚手段。人脉分ABC：同等的别共钱，不如你的用起来，不搭嘎的避开。',
+   s1:'金融看宏观（钱怎么流），产业看微观（东西怎么做）——双线才不窄', s2:'钱在谁手里，决定你有没有主动权；手段决定你会不会被占便宜',
+   s3a:'只做GP不做盲LP；判断两条：钱在谁手里 + 亏了会不会影响基本盘', s3b:'出力不出钱成默认；A类只换信息不共项目；B类给价格不给恩惠', s3c:'没有绝对好人坏人——看"什么条件下他会变"，把最坏条件写进合同',
+   s4:'规则A：钱离开账户前三问（看得到/撤得回/有抓手）；规则B：A类不共钱、B类按项目结算、C类合同化；规则C：任何"人不错所以放心"的念头，立刻转成"什么条件下他会变"'}
+];
+function loadState(){
+  try{
+    var raw = localStorage.getItem(LS_KEY);
+    if(!raw){ raw = localStorage.getItem('zhixing20_v1'); }
+    if(raw){ var s = JSON.parse(raw); return {journal: migrateJournal(s.journal||[]), watch: s.watch||[], custom: s.custom||[], network: s.network||[]}; }
+  }catch(e){}
+  return {journal: SEED_JOURNAL.slice(), watch: [], custom: [], network: []};
+}
+/* V5 一次性迁移：把新增的种子思考补进已有数据，只补一次 */
+var MIGRATE_KEY = 'zhixing20_v5_migrated';
+function migrateJournal(list){
+  try{
+    if(localStorage.getItem(MIGRATE_KEY)) return list;
+    var titles = {}; list.forEach(function(j){ titles[j.date+'|'+j.title] = 1; });
+    SEED_JOURNAL.forEach(function(j){
+      if(!titles[j.date+'|'+j.title]) list.push(j);
+    });
+    list.sort(function(a,b){ return String(b.date).localeCompare(String(a.date)); });
+    localStorage.setItem(MIGRATE_KEY,'1');
+  }catch(e){}
+  return list;
+}
+var state = loadState();
+if(!localStorage.getItem(LS_KEY)){ saveState(); }
+function saveState(){
+  try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){ toast('保存失败：浏览器存储不可用'); }
+}
+
+/* ===== 工具 ===== */
+function $(id){ return document.getElementById(id); }
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function toast(msg){
+  var t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove('show'); }, 2200);
+}
+function todayStr(){
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+/* ===== 视图切换 ===== */
+var views = ['dashboard','circle','invest','principles','journal','watchlist','roadmap','family','sim','check','review','nov','network'];
+function switchView(name){
+  views.forEach(function(v){
+    var sec = $('view-'+v); if(sec){ sec.classList.toggle('on', v===name); }
+  });
+  document.querySelectorAll('.nav-item').forEach(function(b){
+    b.classList.toggle('on', b.getAttribute('data-view')===name);
+  });
+  window.scrollTo(0,0);
+  renderAll();
+}
+document.getElementById('mainNav').addEventListener('click', function(e){
+  var b = e.target.closest('.nav-item');
+  if(b){ switchView(b.getAttribute('data-view')); }
+});
+
+/* ===== 渲染：原则库 ===== */
+function principleHTML(p, idx){
+  var maps = p.map.map(function(m){
+    return '<div class="p-map"><span class="k '+(m.k==='投资'?'g':m.k==='商业'?'o':'p')+'">'+m.k+'</span><span>'+esc(m.v)+'</span></div>';
+  }).join('');
+  var rules = '<ul>'+p.rules.map(function(r){return '<li>'+esc(r)+'</li>';}).join('')+'</ul>';
+  return '<div class="principle">'+
+    '<div class="p-head"><div class="p-no">'+esc(p.no)+'</div>'+
+    '<div class="p-title"><b>'+esc(p.name)+'</b><span>'+esc(p.src)+' · '+esc(p.essence)+'</span></div>'+
+    '<span class="tag tag-o">'+esc(p.tag)+'</span></div>'+
+    '<div class="p-body"><div class="orig">'+esc(p.orig)+'</div>'+
+    '<div class="map">'+maps+'</div>'+
+    '<div class="p-rules"><b>执行规则</b>'+rules+'</div>'+
+    (p.custom ? '<div style="text-align:right;margin-top:8px"><button class="btn btn-ghost btn-sm" data-delp="'+idx+'">删除这条原则</button></div>' : '')+
+    '</div></div>';
+}
+function renderPrinciples(){
+  var all = PRINCIPLES.concat(state.custom);
+  var el = $('principleList');
+  if(!el) return;
+  if(all.length===0){ el.innerHTML = '<div class="empty">原则库为空。</div>'; }
+  else { el.innerHTML = all.map(function(p,i){ return principleHTML(p, i); }).join(''); }
+  $('principleCount').textContent = all.length + ' 条';
+  $('principles-sub').textContent = '来自感悟沉淀 · 第' + (all.length+1) + '条等你来入库';
+  el.querySelectorAll('[data-delp]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var i = parseInt(btn.getAttribute('data-delp'),10);
+      var cidx = i - PRINCIPLES.length;
+      if(cidx >= 0 && cidx < state.custom.length){
+        state.custom.splice(cidx,1); saveState(); renderPrinciples(); updateDash(); toast('已删除自定义原则');
+      }
+    });
+  });
+}
+
+/* ===== 渲染：每日思考 ===== */
+function renderJournal(){
+  var el = $('journalList');
+  if(!el) return;
+  var list = state.journal.slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
+  $('jCount').textContent = list.length + ' 条';
+  $('jPend').textContent = list.filter(function(j){ return !j.principle; }).length;
+  if(list.length===0){
+    el.innerHTML = '<div class="empty">还没有思考记录。把你今天的一个"悟"写下来 —— 系统会帮你把它变成可复用的决策资产。</div>';
+    return;
+  }
+  el.innerHTML = list.map(function(j, i){
+    var steps = '';
+    var s = [['底层思维',j.s1],['普适原理',j.s2],['投资',j.s3a],['商业',j.s3b],['人生',j.s3c],['执行规则',j.s4]];
+    s.forEach(function(pair){
+      if(pair[1]) steps += '<div class="j-step"><b>'+pair[0]+'：</b><span>'+esc(pair[1])+'</span></div>';
+    });
+    return '<div class="j-item"><div class="j-top"><span class="j-date">'+esc(j.date)+'</span><h4>'+esc(j.title||'未命名思考')+'</h4>'+
+      (j.principle ? '<span class="tag tag-g">已沉淀为原则 '+esc(j.principle)+'</span>' : '<span class="tag tag-o">待沉淀</span>')+
+      '</div><div class="j-orig">'+esc(j.orig)+'</div>'+
+      (steps ? '<div class="j-steps">'+steps+'</div>' : '')+
+      '<div class="j-foot">'+
+      (j.principle ? '' : '<button class="btn btn-ghost btn-sm" data-mk="'+i+'">沉淀为原则</button>')+
+      '<button class="btn btn-r btn-sm" data-delj="'+i+'">删除</button></div></div>';
+  }).join('');
+  el.querySelectorAll('[data-mk]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var i = parseInt(btn.getAttribute('data-mk'),10);
+      var j = state.journal[i];
+      if(!j) return;
+      var no = String(PRINCIPLES.length + state.custom.length + 1).padStart(3,'0');
+      var next = {no:no, name:'原则'+no+' · '+(j.title||'未命名'), tag:'自定义', src:j.date+' · '+j.title,
+        essence:j.s1||'——', orig:j.orig,
+        map:[{k:'投资',v:j.s3a||'待补'},{k:'商业',v:j.s3b||'待补'},{k:'人生',v:j.s3c||'待补'}],
+        rules:j.s4 ? j.s4.split(/[\n\r]+|规则[ABC]：?/).filter(function(x){return x.trim();}) : [],
+        custom:true};
+      state.custom.push(next);
+      j.principle = no;
+      saveState(); renderJournal(); renderPrinciples(); updateDash(); toast('已沉淀为原则'+no+'，进入原则库');
+    });
+  });
+  el.querySelectorAll('[data-delj]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var i = parseInt(btn.getAttribute('data-delj'),10);
+      state.journal.splice(i,1); saveState(); renderJournal(); updateDash(); toast('已删除');
+    });
+  });
+}
+
+/* ===== 渲染：观察池 ===== */
+function renderWatch(){
+  var el = $('watchList');
+  if(!el) return;
+  $('wCount').textContent = state.watch.length + ' 只';
+  if(state.watch.length===0){
+    el.innerHTML = '<div class="empty">观察池为空。按第四课的方法，在 AI/算力/存储/算法模型 各选 2-3 个候选放进来，填好假设与触发价。</div>';
+    return;
+  }
+  el.innerHTML = '<div class="watch-grid">'+state.watch.map(function(w,i){
+    return '<div class="watch-item"><button class="w-del" data-delw="'+i+'" title="移除" aria-label="移除">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'+
+      '<div class="w-top"><h4>'+esc(w.name)+'</h4><span class="tag tag-b">'+esc(w.sector)+'</span><span class="tag tag-n">'+esc(w.style)+'</span></div>'+
+      '<div class="w-meta">'+
+      (w.score ? '<div><b>五维：</b><span>'+esc(w.score)+'</span></div>':'')+
+      (w.hypo ? '<div><b>产业假设：</b><span>'+esc(w.hypo)+'</span></div>':'')+
+      (w.trigger ? '<div><b>触发价：</b><span>'+esc(w.trigger)+'</span></div>':'')+
+      (w.stop ? '<div><b>止损/证伪：</b><span>'+esc(w.stop)+'</span></div>':'')+
+      '</div></div>';
+  }).join('')+'</div>';
+  el.querySelectorAll('[data-delw]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var i = parseInt(btn.getAttribute('data-delw'),10);
+      state.watch.splice(i,1); saveState(); renderWatch(); toast('已从观察池移除');
+    });
+  });
+}
+
+/* ===== 渲染：人脉地图 ===== */
+function nwCatName(c){
+  return c==='A' ? 'A · 同等认知' : c==='B' ? 'B · 可合作' : c==='C' ? 'C · 保持距离' : '向上 · 同类';
+}
+function nwTagClass(c){ return c==='A' ? 'tag-g' : c==='B' ? 'tag-o' : c==='C' ? 'tag-r' : 'tag-b'; }
+function renderNetwork(){
+  var el = $('nwList');
+  if(!el) return;
+  var list = state.network || [];
+  ['A','B','C','U'].forEach(function(c){
+    var id = c==='U' ? 'nwU' : 'nw'+c;
+    if($(id)) $(id).textContent = list.filter(function(n){ return n.cat===c; }).length;
+  });
+  if(list.length===0){
+    el.innerHTML = '<div class="empty">还没有录入。先把身边 5 个人分进 A/B/C —— 分对类别，比记住名字重要。</div>';
+    return;
+  }
+  var order = ['A','U','B','C'];
+  var sorted = list.slice().sort(function(a,b){ return order.indexOf(a.cat) - order.indexOf(b.cat); });
+  el.innerHTML = '<div class="watch-grid">'+sorted.map(function(n){
+    var i = list.indexOf(n);
+    return '<div class="watch-item"><button class="w-del" data-delnw="'+i+'" title="移除" aria-label="移除">'+
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>'+
+      '<div class="w-top"><h4>'+esc(n.name)+'</h4><span class="tag '+nwTagClass(n.cat)+'">'+esc(nwCatName(n.cat))+'</span></div>'+
+      '<div class="w-meta">'+
+      (n.note ? '<div><b>价值/风险：</b><span>'+esc(n.note)+'</span></div>':'')+
+      (n.act ? '<div><b>默认动作：</b><span>'+esc(n.act)+'</span></div>':'')+
+      '</div></div>';
+  }).join('')+'</div>';
+  el.querySelectorAll('[data-delnw]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var i = parseInt(btn.getAttribute('data-delnw'),10);
+      state.network.splice(i,1); saveState(); renderNetwork(); toast('已从人脉地图移除');
+    });
+  });
+}
+function onAddNetwork(){
+  var name = $('nwName').value.trim();
+  if(!name){ toast('先填姓名或称呼'); return; }
+  state.network.push({ name: name, cat: $('nwCat').value, note: $('nwNote').value.trim(), act: $('nwAct').value.trim() });
+  saveState(); renderNetwork();
+  $('nwName').value=''; $('nwNote').value=''; $('nwAct').value='';
+  toast('已加入人脉地图');
+}
+
+/* ===== 驾驶舱数字 ===== */
+function updateDash(){
+  var n = PRINCIPLES.length + state.custom.length;
+  $('dashPrinciple').textContent = n;
+  $('dashJournal').textContent = state.journal.length;
+}
+
+/* ===== 表单事件 ===== */
+function readJournalForm(){
+  return {
+    date: $('jDate').value || todayStr(),
+    title: $('jTitle').value.trim(),
+    orig: $('jOrig').value.trim(),
+    s1: $('jS1').value.trim(), s2: $('jS2').value.trim(),
+    s3a: $('jS3a').value.trim(), s3b: $('jS3b').value.trim(), s3c: $('jS3c').value.trim(),
+    s4: $('jS4').value.trim(), principle:null
+  };
+}
+function clearJournalForm(){
+  ['jTitle','jOrig','jS1','jS2','jS3a','jS3b','jS3c','jS4'].forEach(function(id){ $(id).value=''; });
+}
+function onSaveJournal(asPrinciple){
+  var j = readJournalForm();
+  if(!j.orig){ toast('请至少写下感悟原文'); return; }
+  state.journal.push(j);
+  if(asPrinciple){
+    var no = String(PRINCIPLES.length + state.custom.length + 1).padStart(3,'0');
+    var next = {no:no, name:'原则'+no+' · '+(j.title||'未命名'), tag:'自定义', src:j.date+' · '+j.title,
+      essence:j.s1||'——', orig:j.orig,
+      map:[{k:'投资',v:j.s3a||'待补'},{k:'商业',v:j.s3b||'待补'},{k:'人生',v:j.s3c||'待补'}],
+      rules:j.s4 ? j.s4.split(/[\n\r]+/).filter(function(x){return x.trim();}) : [], custom:true};
+    state.custom.push(next);
+    j.principle = no;
+    saveState();
+    renderJournal(); renderPrinciples(); updateDash();
+    toast('已保存并沉淀为原则'+no);
+  } else {
+    saveState();
+    renderJournal(); updateDash();
+    toast('思考已保存');
+  }
+  clearJournalForm();
+}
+function onAddWatch(){
+  var w = {
+    name: $('wName').value.trim(),
+    sector: $('wSector').value, style: $('wStyle').value,
+    score: $('wScore').value, hypo: $('wHypo').value.trim(),
+    trigger: $('wTrigger').value.trim(), stop: $('wStop').value.trim()
+  };
+  if(!w.name){ toast('请填写标的名称'); return; }
+  state.watch.push(w);
+  saveState(); renderWatch();
+  ['wName','wHypo','wTrigger','wStop'].forEach(function(id){ $(id).value=''; });
+  $('wScore').value='';
+  toast('已加入观察池');
+}
+
+/* ===== 导出 / 导入 ===== */
+function exportData(){
+  var payload = {exportedAt:new Date().toISOString(), version:'zhixing20-v1', journal:state.journal, watch:state.watch, custom:state.custom};
+  var blob = new Blob([JSON.stringify(payload,null,2)], {type:'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = '知行二十年-备份-'+todayStr()+'.json';
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 300);
+  toast('已导出备份文件');
+}
+function importData(file){
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var d = JSON.parse(reader.result);
+      if(!d || !Array.isArray(d.journal)){ toast('文件格式不对，请选择本系统导出的JSON'); return; }
+      state.journal = d.journal||[]; state.watch = d.watch||[]; state.custom = d.custom||[];
+      saveState(); renderAll(); updateDash();
+      toast('导入成功：'+state.journal.length+'条思考，'+state.watch.length+'只观察池');
+    }catch(e){ toast('导入失败：文件无法解析'); }
+  };
+  reader.readAsText(file);
+}
+
+/* ===== 人生推演舱 ===== */
+var SIM_META = {start:2026};
+var SCENARIOS = [
+  {key:'conservative', name:'保守', desc:'弹性折半，求稳', color:'#1f8f6b',
+   rates:{bottom:0.05, sat:0.08, flex:0.015}},
+  {key:'baseline', name:'基准', desc:'按体系口径', color:'#2f6fed',
+   rates:{bottom:0.07, sat:0.11, flex:0.02}},
+  {key:'aggressive', name:'进取', desc:'弹性放大，求α', color:'#c07a12',
+   rates:{bottom:0.08, sat:0.15, flex:0.025}}
+];
+function runSim(){
+  var capital = parseFloat($('simCapital').value)||0;
+  var inject  = parseFloat($('simInject').value)||0;
+  var living  = parseFloat($('simLiving').value)||0;
+  var years   = parseInt($('simYears').value,10)||20;
+  if(capital < 1){ toast('请填写初始本金'); return; }
+  var lines = [], series = [];
+  SCENARIOS.forEach(function(sc){
+    var w = {bottom:0.65, sat:0.25, flex:0.10};
+    var r = w.bottom*sc.rates.bottom + w.sat*sc.rates.sat + w.flex*sc.rates.flex;
+    var bal = capital, pts = [];
+    for(var y=1; y<=years; y++){
+      bal = bal*(1+r) + inject;
+      pts.push({year:SIM_META.start+y, bal:bal});
+    }
+    series.push({key:sc.key, name:sc.name, color:sc.color, pts:pts, r:r});
+  });
+  lines = series; renderSimChart(lines, years);
+  var base = series.filter(function(s){return s.key==='baseline';})[0];
+  $('simSummary').textContent = '基准情景：第'+years+'年末约 '+fmtWan(base.pts[base.pts.length-1].bal)+' 万元 · 年化约 '+(base.r*100).toFixed(1)+'% · 生活费隔离 '+living+' 万元/年';
+  var tbody = $('simTableBody');
+  var stageOf = function(yr){
+    if(yr<=2031) return '稳固期'; if(yr<=2036) return '跃迁期'; if(yr<=2041) return '绽放期'; return '传承期';
+  };
+  tbody.innerHTML = base.pts.map(function(p, i){
+    var carry = i===0 ? capital : base.pts[i-1].bal;
+    var gain = p.bal - carry - inject;
+    return '<tr><td><b>'+p.year+'</b></td><td>'+fmtWan(carry+inject)+'</td><td>'+fmtWan(gain)+'</td><td><b>'+fmtWan(p.bal)+'</b></td><td><span class="tag tag-n">'+stageOf(p.year)+'</span></td></tr>';
+  }).join('');
+}
+function fmtWan(v){
+  if(v >= 10000) return (v/10000).toFixed(1) + '亿';
+  return Math.round(v) + '万';
+}
+function renderSimChart(series, years){
+  var W = 900, H = 360, padL = 64, padR = 20, padT = 22, padB = 46;
+  var maxV = 0;
+  series.forEach(function(s){ s.pts.forEach(function(p){ if(p.bal>maxV) maxV=p.bal; }); });
+  if(maxV<1) maxV=1;
+  var xOf = function(i){ return padL + (W-padL-padR) * i/(years-1); };
+  var yOf = function(v){ return H-padB - (H-padT-padB) * (v/maxV); };
+  var grid = '';
+  for(var g=0; g<=4; g++){
+    var gy = yOf(maxV*g/4);
+    grid += '<line x1="'+padL+'" y1="'+gy.toFixed(1)+'" x2="'+(W-padR)+'" y2="'+gy.toFixed(1)+'" stroke="#e8ecf4" stroke-width="1"/>';
+    grid += '<text x="'+(padL-8)+'" y="'+(gy+4).toFixed(1)+'" text-anchor="end" font-size="12" fill="#9aa8c0">'+fmtWan(maxV*g/4)+'</text>';
+  }
+  var yearTicks = [];
+  for(var i=0; i<years; i++){
+    var yr = SIM_META.start+i+1;
+    if(yr%2===1 || i===years-1){ yearTicks.push(i); }
+  }
+  var yearLabels = yearTicks.map(function(i){
+    var yr = SIM_META.start+i+1;
+    var cl = (yr===2031||yr===2036||yr===2041||yr===2046) ? ' font-weight="700" fill="#c8963e"' : '';
+    return '<text x="'+xOf(i).toFixed(1)+'" y="'+(H-padB+18)+'" text-anchor="middle" font-size="11" fill="#6b7a94"'+cl+'>'+yr+'</text>';
+  }).join('');
+  var paths = series.map(function(s){
+    var d = s.pts.map(function(p,i){ return (i===0?'M':'L')+xOf(i).toFixed(1)+','+yOf(p.bal).toFixed(1); }).join(' ');
+    return '<path d="'+d+'" fill="none" stroke="'+s.color+'" stroke-width="2.5" stroke-linejoin="round"/>'+
+      '<text x="'+(xOf(s.pts.length-1)+6).toFixed(1)+'" y="'+(yOf(s.pts[s.pts.length-1].bal)-6).toFixed(1)+'" font-size="12" font-weight="600" fill="'+s.color+'">'+s.name+' · '+fmtWan(s.pts[s.pts.length-1].bal)+'</text>';
+  }).join('');
+  var legend = series.map(function(s){
+    return '<span style="display:inline-flex;align-items:center;gap:5px;margin-right:16px;font-size:12.5px;color:var(--muted)"><i style="width:14px;height:3px;background:'+s.color+';border-radius:2px;display:inline-block"></i>'+s.name+' 情景</span>';
+  }).join('');
+  $('simChart').innerHTML =
+    '<div style="margin-bottom:8px;font-size:13px;color:var(--navy);font-weight:600">未来 '+years+' 年资产推演（单位：万元）</div>'+
+    '<div style="margin-bottom:10px">'+legend+'</div>'+
+    '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;min-width:640px;max-width:900px;height:auto">'+grid+yearLabels+paths+'</svg>'+
+    '<div style="margin-top:6px;font-size:11.5px;color:var(--faint)">推演基于体系三仓模型与假设收益率，用于思维预演；实线与虚线差距即纪律执行差距。</div>';
+}
+
+/* ===== 每周对照执行 ===== */
+var CHECK_KEY = 'zhixing20_check_v1';
+var IRONS = [
+  '不借钱、不加杠杆投资','单票仓位 ≤ 总资金5%','单笔亏损 ≤ 总资金2-3%，触发即走',
+  '买入前先写"卖出条件"','不追涨停、不追热点','不摊平亏损的"价值陷阱"',
+  '不用急钱、不把生活资金投入股市','不做看不懂的品种','记录每一笔交易，每周复盘','每年只做1-2次重大决策'
+];
+var MINDS = [
+  {t:'008 知而不care', q:'本周有没有被阴暗面扰动情绪、带进决策？'},
+  {t:'009 聪明≠赚钱', q:'本周有没有"想得明白但没做到"的事？'},
+  {t:'010 边界反击', q:'本周有没有对越界者保持距离、降级处理？'},
+  {t:'011 持续子弹', q:'本周有没有守住现金流纪律、情绪稳定？'}
+];
+var BULLETS = [
+  '每月固定划拨一笔"子弹"入投资账户（雷打不动）',
+  '12个月生活费保持隔离，未动股市一分钱',
+  '子弹优先打底仓宽基ETF，未在极端低估前动用机动仓'
+];
+function weekKey(){
+  var d = new Date();
+  var y = d.getFullYear(), m = d.getMonth()+1, day = d.getDate();
+  var d0 = new Date(y, m-1, day);
+  d0.setDate(d0.getDate() - (d0.getDay()===0?6:d0.getDay()-1));
+  return y + '-' + String(d0.getMonth()+1).padStart(2,'0') + '-' + String(d0.getDate()).padStart(2,'0');
+}
+function loadCheck(){
+  try{
+    var raw = localStorage.getItem(CHECK_KEY);
+    if(raw){ var s = JSON.parse(raw); return s; }
+  }catch(e){}
+  return {week: weekKey(), irons: {}, minds: {}, bullets: {}};
+}
+function saveCheck(s){ try{ localStorage.setItem(CHECK_KEY, JSON.stringify(s)); }catch(e){} }
+function renderCheck(){
+  var s = loadCheck();
+  if(s.week !== weekKey()){ s = {week: weekKey(), irons: {}, minds: {}, bullets: {}}; }
+  $('checkWeek').textContent = '（本周 ' + s.week + ' 起）';
+  var mk = function(key, list, extra, box){
+    return list.map(function(item, i){
+      var id = key+'_'+i;
+      var label = typeof item === 'string' ? item : item.t+' — '+item.q;
+      var checked = s[key][id] ? 'checked' : '';
+      return '<div style="display:flex;align-items:flex-start;gap:9px;padding:7px 0;border-bottom:1px dashed #eef1f6;font-size:13px;color:#3d4c68">'+
+        '<input type="checkbox" id="'+id+'" data-key="'+key+'" style="width:17px;height:17px;margin-top:2px;accent-color:#c8963e" '+checked+'>'+
+        '<label for="'+id+'" style="flex:1">'+label+(extra?'<span style="color:var(--faint);font-size:11.5px;display:block">'+extra+'</span>':'')+'</label></div>';
+    }).join('');
+  };
+  $('checkIrons').innerHTML = mk('irons', IRONS, '破线=大事，立即复盘');
+  $('checkMinds').innerHTML = mk('minds', MINDS, '');
+  $('checkBullets').innerHTML = '<div style="display:flex;flex-direction:column;gap:8px">'+mk('bullets', BULLETS, '原则011 · 持续子弹')+'</div>';
+  document.querySelectorAll('#view-check input[type="checkbox"]').forEach(function(cb){
+    cb.addEventListener('change', function(){
+      var s2 = loadCheck();
+      if(s2.week !== weekKey()){ s2 = {week: weekKey(), irons: {}, minds: {}, bullets: {}}; }
+      s2[cb.getAttribute('data-key')][cb.id] = cb.checked;
+      saveCheck(s2); updateCheckScore();
+      toast(cb.checked ? '已打卡' : '已取消');
+    });
+  });
+  updateCheckScore();
+}
+function updateCheckScore(){
+  var s = loadCheck();
+  var total = 0, done = 0;
+  Object.keys(s.irons).forEach(function(k){ total++; if(s.irons[k]) done++; });
+  Object.keys(s.minds).forEach(function(k){ total++; if(s.minds[k]) done++; });
+  Object.keys(s.bullets).forEach(function(k){ total++; if(s.bullets[k]) done++; });
+  $('checkScore').textContent = total ? Math.round(done/total*100) + '%' : '0%';
+}
+
+/* ===== 复盘：周复盘 + 月复盘 ===== */
+var REVIEW_KEY = 'zhixing20_review_v1';
+function loadReview(){
+  try{
+    var raw = localStorage.getItem(REVIEW_KEY);
+    if(raw){ var s = JSON.parse(raw); return {weekly: s.weekly||[], monthly: s.monthly||[]}; }
+  }catch(e){}
+  return {weekly: [], monthly: []};
+}
+function saveReview(s){ try{ localStorage.setItem(REVIEW_KEY, JSON.stringify(s)); }catch(e){ toast('保存失败：浏览器存储不可用'); } }
+function gradeColor(g){ return g==='绿' ? 'var(--g)' : (g==='红' ? 'var(--r)' : 'var(--o)'); }
+function renderReview(){
+  var s = loadReview();
+  var wk = s.weekly.slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
+  var mo = s.monthly.slice().sort(function(a,b){ return b.date.localeCompare(a.date); });
+  $('rvWeekCount').textContent = wk.length + ' 篇';
+  $('rvMonthCount').textContent = mo.length + ' 篇';
+  $('rvWeekList').innerHTML = wk.length===0
+    ? '<div class="empty">还没有周复盘。本周日，给自己 15 分钟。</div>'
+    : wk.map(function(r){
+        var items = [
+          ['自评', r.grade], ['心魔', r.demon], ['最对', r.best], ['需修正', r.worst],
+          ['原则验证', r.principle], ['下周3件事', r.next]
+        ].filter(function(p){ return p[1]; }).map(function(p){
+          return '<div class="j-step"><b>'+p[0]+'：</b><span>'+esc(p[1])+'</span></div>';
+        }).join('');
+        return '<div class="j-item"><div class="j-top"><span class="j-date">'+esc(r.date)+'</span><h4>周复盘</h4><span class="tag tag-b" style="color:'+gradeColor(r.grade)+'">'+esc(r.grade)+'</span></div>'+(items?'<div class="j-steps">'+items+'</div>':'')+
+          '<div class="j-foot"><button class="btn btn-r btn-sm" data-delrvw="'+esc(r.date)+'">删除</button></div></div>';
+      }).join('');
+  $('rvMonthList').innerHTML = mo.length===0
+    ? '<div class="empty">还没有月复盘。月底，给自己 30 分钟。</div>'
+    : mo.map(function(r){
+        var items = [
+          ['自评', r.grade], ['资产与子弹', r.asset], ['原则库', r.principle],
+          ['观察池', r.watch], ['能力圈', r.circle], ['信息源自检', r.source], ['下月重点', r.next]
+        ].filter(function(p){ return p[1]; }).map(function(p){
+          return '<div class="j-step"><b>'+p[0]+'：</b><span>'+esc(p[1])+'</span></div>';
+        }).join('');
+        return '<div class="j-item"><div class="j-top"><span class="j-date">'+esc(r.date)+'</span><h4>月复盘</h4><span class="tag tag-b" style="color:'+gradeColor(r.grade)+'">'+esc(r.grade)+'</span></div>'+(items?'<div class="j-steps">'+items+'</div>':'')+
+          '<div class="j-foot"><button class="btn btn-r btn-sm" data-delrvm="'+esc(r.date)+'">删除</button></div></div>';
+      }).join('');
+  $('rvWeekList').querySelectorAll('[data-delrvw]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var d = btn.getAttribute('data-delrvw');
+      var s2 = loadReview(); s2.weekly = s2.weekly.filter(function(r){ return r.date !== d; });
+      saveReview(s2); renderReview(); toast('已删除该周复盘');
+    });
+  });
+  $('rvMonthList').querySelectorAll('[data-delrvm]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var d = btn.getAttribute('data-delrvm');
+      var s2 = loadReview(); s2.monthly = s2.monthly.filter(function(r){ return r.date !== d; });
+      saveReview(s2); renderReview(); toast('已删除该月复盘');
+    });
+  });
+}
+function onSaveWeek(){
+  var date = $('rvWDate').value || todayStr();
+  var r = {
+    date: date, grade: $('rvWGrade').value, demon: $('rvWDemon').value,
+    best: $('rvWBest').value.trim(), worst: $('rvWWorst').value.trim(),
+    principle: $('rvWPrinciple').value.trim(), next: $('rvWNext').value.trim()
+  };
+  var s = loadReview();
+  s.weekly = s.weekly.filter(function(x){ return x.date !== date; });
+  s.weekly.push(r);
+  saveReview(s); renderReview();
+  ['rvWBest','rvWWorst','rvWPrinciple','rvWNext'].forEach(function(id){ $(id).value=''; });
+  toast('周复盘已保存');
+}
+function onSaveMonth(){
+  var date = $('rvMDate').value || todayStr().slice(0,7);
+  var r = {
+    date: date, grade: $('rvMGrade').value, asset: $('rvMAsset').value.trim(),
+    principle: $('rvMPrinciple').value.trim(), watch: $('rvMWatch').value.trim(),
+    circle: $('rvMCircle').value, source: $('rvMSource').value.trim(), next: $('rvMNext').value.trim()
+  };
+  var s = loadReview();
+  s.monthly = s.monthly.filter(function(x){ return x.date !== date; });
+  s.monthly.push(r);
+  saveReview(s); renderReview();
+  ['rvMAsset','rvMPrinciple','rvMWatch','rvMSource','rvMNext'].forEach(function(id){ $(id).value=''; });
+  toast('月复盘已保存');
+}
+
+/* ===== 初始化 ===== */
+function renderAll(){
+  renderPrinciples(); renderJournal(); renderWatch(); renderNetwork(); updateDash();
+  renderCheck(); renderReview();
+}
+$('btnSaveJournal').addEventListener('click', function(){ onSaveJournal(false); });
+$('btnSaveAsPrinciple').addEventListener('click', function(){ onSaveJournal(true); });
+$('btnAddWatch').addEventListener('click', onAddWatch);
+$('btnAddNw').addEventListener('click', onAddNetwork);
+$('btnExport').addEventListener('click', exportData);
+$('btnImport').addEventListener('click', function(){ $('importFile').click(); });
+$('importFile').addEventListener('change', function(e){ if(e.target.files && e.target.files[0]){ importData(e.target.files[0]); e.target.value=''; } });
+$('btnSim').addEventListener('click', runSim);
+$('btnSimReset').addEventListener('click', function(){
+  $('simCapital').value='100'; $('simInject').value='10'; $('simLiving').value='30'; $('simYears').value='20';
+  toast('已恢复默认参数');
+});
+$('btnSaveWeek').addEventListener('click', onSaveWeek);
+$('btnSaveMonth').addEventListener('click', onSaveMonth);
+$('jDate').value = todayStr();
+var mNow = new Date(); $('rvWDate').value = todayStr(); $('rvMDate').value = mNow.getFullYear() + '-' + String(mNow.getMonth()+1).padStart(2,'0');
+renderAll();
+})();
+</script>
+</body>
+</html>
